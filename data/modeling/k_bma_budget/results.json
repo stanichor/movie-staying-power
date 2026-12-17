@@ -1,0 +1,859 @@
+{
+  "outcome": "k posterior medians from the selected fixed-c=1 fit, without outcome transformation",
+  "outcome_name": "k",
+  "outcome_units": "dimensionless",
+  "movies": 206,
+  "predictors": [
+    "lambda",
+    "log2_peak",
+    "year",
+    "adjusted_imdb_rating",
+    "log10_budget"
+  ],
+  "source": "data/modeling/k_bma_budget/analysis_input.csv",
+  "source_sha256": "b6114de7dbcf3796f6001aa9664c1d32e1eb54b5625e9d936915cc4dd850ce73",
+  "parent_bma": "data/modeling/k_bma_ratings/results.json",
+  "parent_bma_sha256": "47b5986c43d731e6008ce1397255c3b2f664e8a52c9fce104257b65c9dfb2a3f",
+  "parent_input": "data/modeling/k_bma_ratings/analysis_input.csv",
+  "parent_input_sha256": "9cd54b51a1ba2489a32810c492079f30a70fe01784ac8dab832348ea19c19a64",
+  "first_stage_posterior_sha256": "196eb05e7a56c2a19be02ef10f70e6ef0f69ef70dc80c6b6d6cab3bd7f484141",
+  "ratings_correction_file": "data/ratings/imdb/age_adjusted_movie_ratings.json",
+  "ratings_correction_sha256": "5beb8067d4091c74e9d304a5166c9c796d20f878f36cae635bd05ad446702fcd",
+  "ratings_correction": {
+    "source": "data/ratings/imdb/movie_ratings.json",
+    "source_sha256": "c39fdecf42266a8eee7c2f07116db14d8270466fb1a9059d4b2fdad4355e894f",
+    "ratings_snapshot_run_date": "2026-12-01",
+    "age_definition": "Snapshot calendar year minus IMDb startYear; not US wide-release year or fractional elapsed years.",
+    "correction_source_url": "https://emilkirkegaard.dk/en/wp-content/uploads/recency_bias_by_age.png",
+    "offsets_by_age": {
+      "0": 0.53,
+      "1": 0.28,
+      "2": 0.18,
+      "3": 0.09,
+      "4": 0.05,
+      "5": 0.04,
+      "6": 0.02,
+      "7": 0.01
+    },
+    "offset_for_age_8_and_older": 0.0,
+    "method": "Subtract approximate longitudinal age effects for ages 0\u20137. Leave age 8+ unchanged. No age-10 recentering or cohort correction.",
+    "uncertainty": "Approximate graph readings, rounded to 0.01 IMDb points; correction uncertainty and film-specific variation are not propagated."
+  },
+  "adjusted_movies_in_analysis": 60,
+  "budget_dataset": "data/budgets/movie_budgets_inflation_adjusted.json",
+  "budget_dataset_sha256": "42763ce7d11ed4a73501e45db19f6c84afb74e1f622791de158b39fd5b088aa3",
+  "budget_transform": "log10(production_budget_usd_2024), no shift or centering before predictor standardization",
+  "budget_base_year": 2024,
+  "budget_year_basis": "Year of the US wide theatrical release, matching the year predictor in the BMA; may differ from the catalogue/IMDb year.",
+  "budget_assumption": "Treat the reported nominal production budget as release-year dollars. Exact spending dates and production-specific price indexes are unavailable; general CPI-U adjusts purchasing power, not film production input costs.",
+  "budget_source_uncertainty": "Reported estimates, not audited exact spending. Source values and text are retained. No uncertainty interval is invented for single-value reports.",
+  "budget_cpi_source": "data/budgets/cpi_annual.json",
+  "budget_cpi_source_sha256": "36484afaa762cad9ca634f34940b4c337a59adb15bed89af2878928716deff15",
+  "excluded_catalogue_movies": [
+    "Beauty and the Beast (2017)",
+    "Sherlock Holmes: A Game of Shadows (2011)",
+    "The Grinch (2018)",
+    "The Polar Express (2004)"
+  ],
+  "predictor_centers": {
+    "lambda": 0.42902548589365974,
+    "log2_peak": 4.010035718883361,
+    "year": 2014.0339805825242,
+    "adjusted_imdb_rating": 7.066116504854366,
+    "log10_budget": 8.259337972273618
+  },
+  "predictor_standard_deviations": {
+    "lambda": 0.23884785943545517,
+    "log2_peak": 1.1070979108219747,
+    "year": 6.075445235484991,
+    "adjusted_imdb_rating": 0.7926900578560461,
+    "log10_budget": 0.2545917132653199
+  },
+  "predictor_correlation_matrix": [
+    [
+      0.9999999999999999,
+      0.06035149335797468,
+      -0.32630520008309283,
+      0.12726970816957364,
+      0.21823106789537566
+    ],
+    [
+      0.060351493357974684,
+      1.0,
+      0.31965255869143516,
+      0.16954964482499388,
+      0.15304037198845552
+    ],
+    [
+      -0.3263052000830928,
+      0.31965255869143516,
+      1.0,
+      -0.06829226261667906,
+      -0.09665391138664192
+    ],
+    [
+      0.12726970816957364,
+      0.1695496448249939,
+      -0.06829226261667905,
+      1.0,
+      0.09055538572072018
+    ],
+    [
+      0.21823106789537566,
+      0.1530403719884555,
+      -0.09665391138664192,
+      0.09055538572072018,
+      1.0
+    ]
+  ],
+  "outcome_predictor_correlations": {
+    "lambda": -0.056278363086422194,
+    "log2_peak": 0.3468433724392948,
+    "year": 0.34760387046425645,
+    "adjusted_imdb_rating": -0.15942979368712729,
+    "log10_budget": 0.08688101090637884
+  },
+  "likelihood": "Independent Student-t residuals, nu fixed to 4; all 32 additive predictor subsets include an intercept.",
+  "priors": {
+    "intercept": "Normal(0,1) on original k scale, at mean predictor values",
+    "included_coefficients": "Normal(0,0.25) per one sample SD increase in each predictor",
+    "sigma": "HalfNormal(0.25), Student-t scale on k scale",
+    "models": "Equal probability 1/32; independent inclusion prior 1/2"
+  },
+  "models": [
+    {
+      "predictors": "log2_peak + year + adjusted_imdb_rating",
+      "posterior_model_probability": 0.6743615222526057,
+      "log_marginal_likelihood": 94.06651538925244,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108512.6310798181,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00016198790020752554,
+        0.00015703152808987193,
+        0.0001565137044255521
+      ],
+      "maximum_normalized_importance_weight": 1.2194674181371463e-05,
+      "mode_gradient_max": 2.3317126007782463e-09
+    },
+    {
+      "predictors": "log2_peak + adjusted_imdb_rating",
+      "posterior_model_probability": 0.1087101101544454,
+      "log_marginal_likelihood": 92.2414338384806,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 111969.24496059252,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        5.429102578296483e-05,
+        4.6656584534333075e-05,
+        4.562591277519567e-05
+      ],
+      "maximum_normalized_importance_weight": 1.1057435286007506e-05,
+      "mode_gradient_max": 2.8262576723392385e-09
+    },
+    {
+      "predictors": "log2_peak + year",
+      "posterior_model_probability": 0.07694541355913198,
+      "log_marginal_likelihood": 91.89584529461635,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 111913.24665299963,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        5.2747279412527344e-05,
+        5.4985148824954553e-05,
+        5.534756659163645e-05
+      ],
+      "maximum_normalized_importance_weight": 1.0994805470857466e-05,
+      "mode_gradient_max": 4.706538626386703e-06
+    },
+    {
+      "predictors": "log2_peak + year + adjusted_imdb_rating + log10_budget",
+      "posterior_model_probability": 0.07207202150681913,
+      "log_marginal_likelihood": 91.83041495673457,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 105252.30132488492,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00020799970108908346,
+        0.00020635574687709535,
+        0.000206295539174957
+      ],
+      "maximum_normalized_importance_weight": 1.4100997326106148e-05,
+      "mode_gradient_max": 1.3738429558429743e-06
+    },
+    {
+      "predictors": "lambda + log2_peak + year + adjusted_imdb_rating",
+      "posterior_model_probability": 0.03425306059481572,
+      "log_marginal_likelihood": 91.08652496012647,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 105295.04691073994,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00017148236461493412,
+        0.0001689053283785459,
+        0.00016844070342936863
+      ],
+      "maximum_normalized_importance_weight": 1.3539462958327619e-05,
+      "mode_gradient_max": 8.178104735079295e-09
+    },
+    {
+      "predictors": "log2_peak + year + log10_budget",
+      "posterior_model_probability": 0.008554819309963818,
+      "log_marginal_likelihood": 89.69924382511306,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108755.53352813156,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00013962522108784643,
+        0.00013658428354875712,
+        0.0001361456828151443
+      ],
+      "maximum_normalized_importance_weight": 1.2396034488321724e-05,
+      "mode_gradient_max": 1.4744166554336857e-08
+    },
+    {
+      "predictors": "lambda + log2_peak + adjusted_imdb_rating",
+      "posterior_model_probability": 0.006630566578368174,
+      "log_marginal_likelihood": 89.44443929629206,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108644.85186147659,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00011513300475152053,
+        0.00012121255969003225,
+        0.00012234560720035987
+      ],
+      "maximum_normalized_importance_weight": 1.219216324502206e-05,
+      "mode_gradient_max": 3.883262378323593e-09
+    },
+    {
+      "predictors": "log2_peak + adjusted_imdb_rating + log10_budget",
+      "posterior_model_probability": 0.005904685853067174,
+      "log_marginal_likelihood": 89.32849528705424,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108736.78246472093,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00010134585918739387,
+        0.00010552632303912341,
+        0.00010630421075390449
+      ],
+      "maximum_normalized_importance_weight": 1.2501438653701601e-05,
+      "mode_gradient_max": 4.689664545587391e-09
+    },
+    {
+      "predictors": "lambda + log2_peak + year",
+      "posterior_model_probability": 0.0036224607843582716,
+      "log_marginal_likelihood": 88.83990260855819,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108569.06373051523,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00011434366204578214,
+        0.00010852979318046291,
+        0.00010768266875146916
+      ],
+      "maximum_normalized_importance_weight": 1.2047621752596021e-05,
+      "mode_gradient_max": 5.122993140815879e-10
+    },
+    {
+      "predictors": "lambda + log2_peak + year + adjusted_imdb_rating + log10_budget",
+      "posterior_model_probability": 0.0034015243011292517,
+      "log_marginal_likelihood": 88.77697269399461,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 102098.35197660243,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00023522172099691273,
+        0.00023998446239742143,
+        0.0002409928759827418
+      ],
+      "maximum_normalized_importance_weight": 1.5825077156955353e-05,
+      "mode_gradient_max": 1.123074994113793e-07
+    },
+    {
+      "predictors": "year",
+      "posterior_model_probability": 0.0016084317466654905,
+      "log_marginal_likelihood": 88.02800867286547,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 115526.8431693218,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        6.264981419300154e-05,
+        6.453135520420194e-05,
+        6.48364519955575e-05
+      ],
+      "maximum_normalized_importance_weight": 1.005549489316721e-05,
+      "mode_gradient_max": 3.275916538036938e-09
+    },
+    {
+      "predictors": "log2_peak",
+      "posterior_model_probability": 0.0011318800694248786,
+      "log_marginal_likelihood": 87.67662906740867,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 115539.92521852051,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        2.5305822210846844e-05,
+        2.5599326618231325e-05,
+        2.5724275716602615e-05
+      ],
+      "maximum_normalized_importance_weight": 1.0027531820266086e-05,
+      "mode_gradient_max": 3.2896622093048222e-09
+    },
+    {
+      "predictors": "year + log10_budget",
+      "posterior_model_probability": 0.0007695024941923241,
+      "log_marginal_likelihood": 87.29073795458517,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 112175.50982069576,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.000104487525054811,
+        0.00010599834234650138,
+        0.00010624357841815329
+      ],
+      "maximum_normalized_importance_weight": 1.120435533730258e-05,
+      "mode_gradient_max": 3.6058515506809385e-08
+    },
+    {
+      "predictors": "lambda + log2_peak + adjusted_imdb_rating + log10_budget",
+      "posterior_model_probability": 0.0004551434400366079,
+      "log_marginal_likelihood": 86.76560638209286,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 105446.12986085306,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.0001877637549457589,
+        0.00018206507687527988,
+        0.00018122321520222903
+      ],
+      "maximum_normalized_importance_weight": 1.3955752711082767e-05,
+      "mode_gradient_max": 9.39307390335209e-06
+    },
+    {
+      "predictors": "year + adjusted_imdb_rating",
+      "posterior_model_probability": 0.00043061509449309225,
+      "log_marginal_likelihood": 86.71020839887076,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 111972.57275507145,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        3.213463362319786e-05,
+        3.3009608812491904e-05,
+        3.3166784575574987e-05
+      ],
+      "maximum_normalized_importance_weight": 1.09449578395659e-05,
+      "mode_gradient_max": 2.46635120104699e-08
+    },
+    {
+      "predictors": "lambda + log2_peak + year + log10_budget",
+      "posterior_model_probability": 0.000396923482115043,
+      "log_marginal_likelihood": 86.62873728184195,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 105406.5979927075,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.0002482782547219267,
+        0.00024715953760210725,
+        0.00024708144373908466
+      ],
+      "maximum_normalized_importance_weight": 1.3837255552349622e-05,
+      "mode_gradient_max": 6.17843410877228e-08
+    },
+    {
+      "predictors": "year + adjusted_imdb_rating + log10_budget",
+      "posterior_model_probability": 0.0002936226653437385,
+      "log_marginal_likelihood": 86.32728925179393,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108791.82595206906,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.0001671436746287186,
+        0.00016588541903010022,
+        0.0001657917390455889
+      ],
+      "maximum_normalized_importance_weight": 1.2513230521883107e-05,
+      "mode_gradient_max": 2.8972524268588984e-08
+    },
+    {
+      "predictors": "lambda + log2_peak",
+      "posterior_model_probability": 0.000133378113596576,
+      "log_marginal_likelihood": 85.53818181402447,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 111958.0754515625,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        9.662848340887402e-05,
+        9.173816947189833e-05,
+        9.111265564217552e-05
+      ],
+      "maximum_normalized_importance_weight": 1.097233969532911e-05,
+      "mode_gradient_max": 4.700394973244926e-08
+    },
+    {
+      "predictors": "lambda + year",
+      "posterior_model_probability": 0.0001314000014860698,
+      "log_marginal_likelihood": 85.52323987735595,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 111978.47433598313,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        6.634573180399406e-05,
+        6.414957426351288e-05,
+        6.383138270787928e-05
+      ],
+      "maximum_normalized_importance_weight": 1.0967486188760557e-05,
+      "mode_gradient_max": 2.7006962433073767e-07
+    },
+    {
+      "predictors": "log2_peak + log10_budget",
+      "posterior_model_probability": 5.770412194000497e-05,
+      "log_marginal_likelihood": 84.70032236839354,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 112186.09494526761,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        3.549393831285188e-05,
+        3.4120557555103065e-05,
+        3.3996048639960276e-05
+      ],
+      "maximum_normalized_importance_weight": 1.1145765842362172e-05,
+      "mode_gradient_max": 6.438423894028489e-08
+    },
+    {
+      "predictors": "lambda + year + adjusted_imdb_rating",
+      "posterior_model_probability": 5.6712788981372865e-05,
+      "log_marginal_likelihood": 84.68299350052291,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108674.35825535891,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.0001483896511953485,
+        0.00014883245014840802,
+        0.0001489812620132309
+      ],
+      "maximum_normalized_importance_weight": 1.1977610814332742e-05,
+      "mode_gradient_max": 1.072259186440938e-06
+    },
+    {
+      "predictors": "lambda + year + log10_budget",
+      "posterior_model_probability": 4.519400866689482e-05,
+      "log_marginal_likelihood": 84.455958286431,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108799.6688434441,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00015802137734525145,
+        0.00015620655639749697,
+        0.00015603942852932294
+      ],
+      "maximum_normalized_importance_weight": 1.245257307137754e-05,
+      "mode_gradient_max": 4.102281103701699e-08
+    },
+    {
+      "predictors": "lambda + year + adjusted_imdb_rating + log10_budget",
+      "posterior_model_probability": 2.402007285676085e-05,
+      "log_marginal_likelihood": 83.82388360981389,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 105552.25064453555,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.0001407293372567148,
+        0.00014083787213247485,
+        0.00014106421666148377
+      ],
+      "maximum_normalized_importance_weight": 1.4043464691901775e-05,
+      "mode_gradient_max": 7.56440343696596e-09
+    },
+    {
+      "predictors": "lambda + log2_peak + log10_budget",
+      "posterior_model_probability": 9.167960763998417e-06,
+      "log_marginal_likelihood": 82.86070864029057,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108790.7426407161,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.00013846927301310933,
+        0.00014706110641988886,
+        0.00014839280013724169
+      ],
+      "maximum_normalized_importance_weight": 1.2372534519455566e-05,
+      "mode_gradient_max": 1.742772731128106e-06
+    },
+    {
+      "predictors": "Intercept only",
+      "posterior_model_probability": 5.5785506279940096e-08,
+      "log_marginal_likelihood": 77.75875257257462,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 119614.72698745117,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        1.9718525074830234e-05,
+        1.9718525074830234e-05,
+        1.9718525074830234e-05
+      ],
+      "maximum_normalized_importance_weight": 9.28251644478578e-06,
+      "mode_gradient_max": 4.0680403490256367e-10
+    },
+    {
+      "predictors": "adjusted_imdb_rating",
+      "posterior_model_probability": 4.2768952785101454e-08,
+      "log_marginal_likelihood": 77.49305091815279,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 115562.37009503916,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        2.7943945941308207e-05,
+        2.8684468058199893e-05,
+        2.8795958896103397e-05
+      ],
+      "maximum_normalized_importance_weight": 1.0030078679816088e-05,
+      "mode_gradient_max": 1.793631161262077e-06
+    },
+    {
+      "predictors": "adjusted_imdb_rating + log10_budget",
+      "posterior_model_probability": 7.21952679898485e-09,
+      "log_marginal_likelihood": 75.71402789146386,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 112158.59168688444,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.0001240570639930891,
+        0.00012591250189089177,
+        0.00012622261000198257
+      ],
+      "maximum_normalized_importance_weight": 1.1217533832883227e-05,
+      "mode_gradient_max": 5.694137384382181e-07
+    },
+    {
+      "predictors": "log10_budget",
+      "posterior_model_probability": 7.1386504046478895e-09,
+      "log_marginal_likelihood": 75.70276222054207,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 115832.67621382157,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        4.555840352658012e-05,
+        4.56963538284804e-05,
+        4.571726410367303e-05
+      ],
+      "maximum_normalized_importance_weight": 1.0115575102876897e-05,
+      "mode_gradient_max": 8.005935330790415e-07
+    },
+    {
+      "predictors": "lambda",
+      "posterior_model_probability": 3.2047045271434377e-09,
+      "log_marginal_likelihood": 74.90185837591766,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 115555.30681015753,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        4.669861827952229e-05,
+        4.644520277275982e-05,
+        4.640615932481746e-05
+      ],
+      "maximum_normalized_importance_weight": 1.0088794295383526e-05,
+      "mode_gradient_max": 5.142603759500375e-09
+    },
+    {
+      "predictors": "lambda + adjusted_imdb_rating",
+      "posterior_model_probability": 1.9541491444889485e-09,
+      "log_marginal_likelihood": 74.40719335950506,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 111982.07106996879,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        5.328058051688577e-05,
+        5.1396743890615035e-05,
+        5.1149135865043846e-05
+      ],
+      "maximum_normalized_importance_weight": 1.1061644422829084e-05,
+      "mode_gradient_max": 1.5300187658495723e-08
+    },
+    {
+      "predictors": "lambda + log10_budget",
+      "posterior_model_probability": 5.74334942363823e-10,
+      "log_marginal_likelihood": 73.18269595144963,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 112181.12510240517,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        4.861744343286214e-05,
+        5.191975778424007e-05,
+        5.243815818493286e-05
+      ],
+      "maximum_normalized_importance_weight": 1.1145134170453472e-05,
+      "mode_gradient_max": 3.6893426497153214e-07
+    },
+    {
+      "predictors": "lambda + adjusted_imdb_rating + log10_budget",
+      "posterior_model_probability": 3.9890626259672313e-10,
+      "log_marginal_likelihood": 72.81820966048566,
+      "prior_model_probability": 0.03125,
+      "posterior_importance_ess": 108817.3296974991,
+      "importance_points": 131072,
+      "log_evidence_standard_error_by_prior_scale": [
+        0.0001355407872513213,
+        0.00013585530068134933,
+        0.00013593763020686758
+      ],
+      "maximum_normalized_importance_weight": 1.24439015016101e-05,
+      "mode_gradient_max": 4.70042627043199e-09
+    }
+  ],
+  "coefficients": [
+    {
+      "predictor": "lambda",
+      "inclusion_probability": 0.04915955825926961,
+      "model_averaged_mean": 0.0005671534872014347,
+      "lower_90": 0.0,
+      "median": 0.0,
+      "upper_90": 0.0,
+      "conditional_on_inclusion_mean": 0.011536993156249334,
+      "conditional_on_inclusion_median": 0.012514529998220305,
+      "conditional_on_inclusion_lower_90": -0.07576306984279647,
+      "conditional_on_inclusion_upper_90": 0.09538767279773477,
+      "standardized_mean": 0.00013546339638941782,
+      "standardized_lower_90": 0.0,
+      "standardized_upper_90": 0.0,
+      "probability_positive": 0.02925714662786181,
+      "probability_negative": 0.01990241163140786,
+      "probability_zero": 0.9508404417407303
+    },
+    {
+      "predictor": "log2_peak",
+      "inclusion_probability": 0.9966403820825818,
+      "model_averaged_mean": 0.04828844722510246,
+      "lower_90": 0.02906400357875729,
+      "median": 0.048429937138856675,
+      "upper_90": 0.06734507721048248,
+      "conditional_on_inclusion_mean": 0.0484512248281558,
+      "conditional_on_inclusion_median": 0.048478003131235806,
+      "conditional_on_inclusion_lower_90": 0.02943349351330271,
+      "conditional_on_inclusion_upper_90": 0.06736741394570771,
+      "standardized_mean": 0.053460039039747234,
+      "standardized_lower_90": 0.032176697642164596,
+      "standardized_upper_90": 0.07455759428386974,
+      "probability_positive": 0.9966243974036221,
+      "probability_negative": 1.5984678963710468e-05,
+      "probability_zero": 0.003359617917418234
+    },
+    {
+      "predictor": "year",
+      "inclusion_probability": 0.8769672446636245,
+      "model_averaged_mean": 0.0047328580868721305,
+      "lower_90": 0.0,
+      "median": 0.0050791459988608414,
+      "upper_90": 0.008113723797127196,
+      "conditional_on_inclusion_mean": 0.0053968470495012345,
+      "conditional_on_inclusion_median": 0.005376832631412293,
+      "conditional_on_inclusion_lower_90": 0.002628888420147061,
+      "conditional_on_inclusion_upper_90": 0.008228772657572315,
+      "standardized_mean": 0.028754220114113972,
+      "standardized_lower_90": 0.0,
+      "standardized_upper_90": 0.04929448458529761,
+      "probability_positive": 0.8763824990705084,
+      "probability_negative": 0.0005847455931203461,
+      "probability_zero": 0.12303275533637548
+    },
+    {
+      "predictor": "adjusted_imdb_rating",
+      "inclusion_probability": 0.9065936576444971,
+      "model_averaged_mean": -0.04031206576208732,
+      "lower_90": -0.06550042710020919,
+      "median": -0.0428281440111847,
+      "upper_90": 0.0,
+      "conditional_on_inclusion_mean": -0.04446541780010417,
+      "conditional_on_inclusion_median": -0.04453523242050413,
+      "conditional_on_inclusion_lower_90": -0.06612015448068918,
+      "conditional_on_inclusion_upper_90": -0.022576828012992076,
+      "standardized_mean": -0.0319549737412458,
+      "standardized_lower_90": -0.05192153734766054,
+      "standardized_upper_90": 0.0,
+      "probability_positive": 0.00046007042721925783,
+      "probability_negative": 0.9061335872172812,
+      "probability_zero": 0.09340634235550294
+    },
+    {
+      "predictor": "log10_budget",
+      "inclusion_probability": 0.09198434454831317,
+      "model_averaged_mean": 0.00498178117500092,
+      "lower_90": 0.0,
+      "median": 0.0,
+      "upper_90": 0.04953828213790649,
+      "conditional_on_inclusion_mean": 0.054159011508576126,
+      "conditional_on_inclusion_median": 0.05396198721472739,
+      "conditional_on_inclusion_lower_90": -0.011955711504874244,
+      "conditional_on_inclusion_upper_90": 0.12102136315278171,
+      "standardized_mean": 0.0012683202044564126,
+      "standardized_lower_90": 0.0,
+      "standardized_upper_90": 0.012612036121710406,
+      "probability_positive": 0.08378430351959844,
+      "probability_negative": 0.008200041028714654,
+      "probability_zero": 0.9080156554516868
+    }
+  ],
+  "prior_sensitivity": [
+    {
+      "coefficient_prior_sd_per_predictor_sd": 0.1,
+      "prior_inclusion_probability": 0.25,
+      "lambda_inclusion": 0.04108721129465487,
+      "log2_peak_inclusion": 0.9953556946805039,
+      "year_inclusion": 0.8631047552355483,
+      "adjusted_imdb_rating_inclusion": 0.8836043360704251,
+      "log10_budget_inclusion": 0.07754922349894508
+    },
+    {
+      "coefficient_prior_sd_per_predictor_sd": 0.1,
+      "prior_inclusion_probability": 0.5,
+      "lambda_inclusion": 0.1113988571973289,
+      "log2_peak_inclusion": 0.9987386060677774,
+      "year_inclusion": 0.9480548466798701,
+      "adjusted_imdb_rating_inclusion": 0.9545179849866726,
+      "log10_budget_inclusion": 0.20553890864617538
+    },
+    {
+      "coefficient_prior_sd_per_predictor_sd": 0.1,
+      "prior_inclusion_probability": 0.75,
+      "lambda_inclusion": 0.2687205583596366,
+      "log2_peak_inclusion": 0.9995187177868,
+      "year_inclusion": 0.9829160444838637,
+      "adjusted_imdb_rating_inclusion": 0.9839214370590849,
+      "log10_budget_inclusion": 0.437834660939407
+    },
+    {
+      "coefficient_prior_sd_per_predictor_sd": 0.25,
+      "prior_inclusion_probability": 0.25,
+      "lambda_inclusion": 0.017586865616671905,
+      "log2_peak_inclusion": 0.985719369922215,
+      "year_inclusion": 0.7355186914489573,
+      "adjusted_imdb_rating_inclusion": 0.7948686013112065,
+      "log10_budget_inclusion": 0.03176237773924415
+    },
+    {
+      "coefficient_prior_sd_per_predictor_sd": 0.25,
+      "prior_inclusion_probability": 0.5,
+      "lambda_inclusion": 0.04915955825926961,
+      "log2_peak_inclusion": 0.9966403820825818,
+      "year_inclusion": 0.8769672446636245,
+      "adjusted_imdb_rating_inclusion": 0.9065936576444971,
+      "log10_budget_inclusion": 0.09198434454831317
+    },
+    {
+      "coefficient_prior_sd_per_predictor_sd": 0.25,
+      "prior_inclusion_probability": 0.75,
+      "lambda_inclusion": 0.1314199760238403,
+      "log2_peak_inclusion": 0.9990217499933742,
+      "year_inclusion": 0.9548310010385153,
+      "adjusted_imdb_rating_inclusion": 0.9643399098870044,
+      "log10_budget_inclusion": 0.23738594138965313
+    },
+    {
+      "coefficient_prior_sd_per_predictor_sd": 0.5,
+      "prior_inclusion_probability": 0.25,
+      "lambda_inclusion": 0.009245870400961803,
+      "log2_peak_inclusion": 0.9662670708026008,
+      "year_inclusion": 0.6332901160756902,
+      "adjusted_imdb_rating_inclusion": 0.7043563488161526,
+      "log10_budget_inclusion": 0.016485985514939808
+    },
+    {
+      "coefficient_prior_sd_per_predictor_sd": 0.5,
+      "prior_inclusion_probability": 0.5,
+      "lambda_inclusion": 0.02576520228746207,
+      "log2_peak_inclusion": 0.9917690393393955,
+      "year_inclusion": 0.7924244033129665,
+      "adjusted_imdb_rating_inclusion": 0.8441570930889243,
+      "log10_budget_inclusion": 0.0471850758671324
+    },
+    {
+      "coefficient_prior_sd_per_predictor_sd": 0.5,
+      "prior_inclusion_probability": 0.75,
+      "lambda_inclusion": 0.07141560495397087,
+      "log2_peak_inclusion": 0.9979777285328044,
+      "year_inclusion": 0.9126505581764565,
+      "adjusted_imdb_rating_inclusion": 0.9342520686039838,
+      "log10_budget_inclusion": 0.13323257140945793
+    }
+  ],
+  "model_averaged_intercept_at_mean_predictors": 0.7109564691804094,
+  "in_sample_r_squared_of_averaged_location": 0.2165478573000149,
+  "validation": {
+    "all_models_enumerated": true,
+    "weights_sum": 0.9999999999999984,
+    "independent_null_quadrature_log_evidence": 77.75874992309082,
+    "null_quadrature_minus_importance_log_evidence": -2.64948380390706e-06,
+    "maximum_model_probability_numerical_standard_error": 3.168533600411106e-05,
+    "prior_models_evidence_parity": [
+      {
+        "predictors": "Intercept only",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "adjusted_imdb_rating",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "year",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "year + adjusted_imdb_rating",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "log2_peak",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "log2_peak + adjusted_imdb_rating",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "log2_peak + year",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "log2_peak + year + adjusted_imdb_rating",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "lambda",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "lambda + adjusted_imdb_rating",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "lambda + year",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "lambda + year + adjusted_imdb_rating",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "lambda + log2_peak",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "lambda + log2_peak + adjusted_imdb_rating",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "lambda + log2_peak + year",
+        "log_evidence_difference": 0.0
+      },
+      {
+        "predictors": "lambda + log2_peak + year + adjusted_imdb_rating",
+        "log_evidence_difference": 0.0
+      }
+    ],
+    "scrambles_per_model": 8,
+    "points_per_scramble": 16384
+  },
+  "interpretation": "Conditions on estimated movie parameters, linked peaks, fixed age-adjusted ratings and reported CPI-adjusted budgets. Their uncertainty and same-year residual dependence are not propagated. Descriptive selected-cohort associations, not causal effects. Omitted coefficients have exact zero mass.",
+  "elapsed_seconds": 53.20143275009468
+}

@@ -1,0 +1,42 @@
+<div class="curve-explorer" data-movie-explorer="" data-src="/assets/data/movie-staying-power/catalog.json?v=2">
+  <div data-role="controls" hidden="">
+    <div class="curve-heading">
+      <strong data-role="title">How quickly does attention fade?</strong>
+      <div class="curve-switch" role="group" aria-label="Chart layout" data-role="layout">
+        <button type="button" value="combined" aria-pressed="true">Combined</button>
+        <button type="button" value="components" aria-pressed="false">By component</button>
+      </div>
+    </div>
+    <div class="curve-note" data-role="note"></div>
+    <div class="curve-movies">
+      <div><button type="button" class="curve-film" aria-pressed="true" aria-label="Show first movie"></button><select data-role="movie" aria-label="Movie"></select></div>
+      <div><button type="button" class="curve-film" aria-pressed="true" aria-label="Show comparison movie"></button><select data-role="compare" aria-label="Compare with"></select></div>
+    </div>
+    <div class="curve-tools">
+      <div class="curve-switch" role="group" aria-label="Vertical scale" data-role="scale">
+        <button type="button" value="linear" aria-pressed="true">Linear</button>
+        <button type="button" value="log" aria-pressed="false">Logarithmic</button>
+      </div>
+      <div class="curve-switch" role="group" aria-label="Peak normalization" data-role="units">
+        <button type="button" value="own" aria-pressed="true">Own peak</button>
+        <button type="button" value="shared" aria-pressed="false">Shared scale</button>
+      </div>
+      <label>Weeks shown <select data-role="limit"><option>13</option><option>26</option><option>52</option><option selected="">104</option><option>208</option><option value="all">All</option></select></label>
+    </div>
+  </div>
+  <div class="curve-note" data-role="status" role="status">Enable JavaScript to select and compare movies.</div>
+  <button type="button" data-role="retry" hidden="">Try again</button>
+  <div data-role="results" hidden="">
+    <div class="curve-legend" data-role="legend" role="group" aria-label="Visible series"></div>
+    <div class="curve-plots" data-role="chart"></div>
+    <label class="curve-time">Weeks since peak <input type="range" aria-label="Weeks since peak" data-role="time" min="0" max="104" value="26" /><output data-role="week"></output></label>
+    <details class="curve-stats" data-role="stats" open="">
+      <summary>Model parameters and 90% credible intervals</summary>
+      <div data-role="parameters"></div>
+    </details>
+    <div class="curve-source"><span>Google Trends · U.S. web searches · Posterior medians</span><strong>stanichor.net · Dec 2026</strong></div>
+  </div>
+  <div data-role="fallback">
+    <img loading="lazy" decoding="async" width="1600" height="960" src="/assets/images/movie-staying-power/frozen-explorer.png?v=2" alt="Frozen’s fitted attention drops sharply in the first few weeks. The exponential component fades toward zero while the power-law component sustains a long tail." />
+  </div>
+</div>

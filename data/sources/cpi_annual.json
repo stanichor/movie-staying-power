@@ -1,0 +1,53 @@
+{
+  "series_id": "CUUR0000SA0",
+  "series_description": "CPI-U: All items, US city average, not seasonally adjusted, 1982–84=100",
+  "period": "M13: published annual average",
+  "base_year_for_budget_adjustment": 2024,
+  "values_by_year": {
+    "2004": 188.9,
+    "2005": 195.3,
+    "2006": 201.6,
+    "2007": 207.342,
+    "2008": 215.303,
+    "2009": 214.537,
+    "2010": 218.056,
+    "2011": 224.939,
+    "2012": 229.594,
+    "2013": 232.957,
+    "2014": 236.736,
+    "2015": 237.017,
+    "2016": 240.007,
+    "2017": 245.12,
+    "2018": 251.107,
+    "2019": 255.657,
+    "2020": 258.811,
+    "2021": 270.97,
+    "2022": 292.655,
+    "2023": 304.702,
+    "2024": 313.689
+  },
+  "sources": [
+    {
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2004&endyear=2013&annualaverage=true",
+      "file": "data/budgets/sources/bls_cpi_2004_2013.json",
+      "sha256": "dc14622e7459b6266a0b929a807db8a0336b4fac6d307e27ce234da18a04b5b8",
+      "headers_file": "data/budgets/sources/bls_cpi_2004_2013.headers.txt",
+      "retrieved_at_utc": "2026-12-03T19:57:32.412890+00:00"
+    },
+    {
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2014&endyear=2023&annualaverage=true",
+      "file": "data/budgets/sources/bls_cpi_2014_2023.json",
+      "sha256": "5a17a50040f047155e22f02276709e1405b9a2c06bea61df96d882190d4d4ada",
+      "headers_file": "data/budgets/sources/bls_cpi_2014_2023.headers.txt",
+      "retrieved_at_utc": "2026-12-03T19:57:32.413078+00:00"
+    },
+    {
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2024&endyear=2024&annualaverage=true",
+      "file": "data/budgets/sources/bls_cpi_2024.json",
+      "sha256": "2b3d04ce5beee02095369014bb8d4ed9005b876d705de99cf605e08308d6e5ea",
+      "headers_file": "data/budgets/sources/bls_cpi_2024.headers.txt",
+      "retrieved_at_utc": "2026-12-03T19:57:32.377421+00:00"
+    }
+  ],
+  "cross_check_source_url": "https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202412.pdf"
+}

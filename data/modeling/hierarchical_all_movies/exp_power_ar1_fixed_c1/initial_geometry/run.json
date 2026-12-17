@@ -1,0 +1,54 @@
+{
+  "movies": 206,
+  "observations": 42673,
+  "missing_states": 37,
+  "sampled_dimensions": 1283,
+  "sources": {
+    "data/decay/linked/post_peak_trajectory.csv": "598d58f0d56eddc9b3baec49611d95c2769e290536cca442546fac1508b9a480",
+    "data/decay/linked/movie_quality.json": "f0ba90192603e7f9435c8512ea005e5bca451dfc2f39ca687b889759c5db81a3",
+    "data/weekly/release_dates.json": "0db547b626e28c1c6ed54a04c7c03fa57a5de4da07082e60d14cfc32d67f8228"
+  },
+  "parameter_names": [
+    "log_level",
+    "log_rate",
+    "log_power_exponent",
+    "logit_weight",
+    "log_sigma"
+  ],
+  "population_location_prior": {
+    "mean": [
+      2.302585092994046,
+      -4.3177566391630915,
+      0.0,
+      0.0,
+      -2.3025850929940455
+    ],
+    "sd": [
+      1.5,
+      1.0,
+      1.0,
+      1.5,
+      0.5
+    ]
+  },
+  "population_scale_prior": {
+    "distribution": "HalfNormal",
+    "scale": [
+      1.5,
+      1.0,
+      1.0,
+      1.5,
+      0.5
+    ]
+  },
+  "rho_prior": "2*Beta(2,2)-1, independent across movies",
+  "missing_prior": "Same unit Student-t(4) missing innovations as the accepted free-c model",
+  "model": "Hierarchical exponential + power law + Student-t(4) AR(1), c fixed to one week; same other priors and data as accepted free-c fit.",
+  "fixed_parameters": {
+    "power_scale": 1.0
+  },
+  "status": "initialization_only",
+  "source_posterior_sha256": "63d1ff81892bc70891836d078d54330e5a12816142a310f218cd5f9f4bb4dd76",
+  "elapsed_seconds": 0.0,
+  "preparation_seconds": 2.3915163329802454
+}

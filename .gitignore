@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.DS_Store
+node_modules/
+private/
+refits/
+site/
+data/modeling/hierarchical_all_movies/exp_power_ar1_fixed_c1/validation/
+data/modeling/hierarchical_all_movies/exp_power_ar1_fixed_c1/new_*/
+*.pkl
+*.nc

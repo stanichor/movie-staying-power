@@ -1,0 +1,26 @@
+<div class="decay-figure decay-model" data-decay-demo hidden>
+  <div class="relevance-title">Two kinds of attention, one curve</div>
+  <div class="relevance-note">Move through the weeks to see how much each component contributes to the total.</div>
+  <div class="decay-tools">
+    <strong>Share of initial attention</strong>
+    <label>Weeks shown <select data-demo="weeks"><option selected>13</option><option>26</option><option>52</option><option>104</option></select></label>
+    <button type="button" data-demo="reset">Reset</button>
+  </div>
+  <div class="decay-panels" data-demo="chart"></div>
+  <label class="decay-time">Weeks since peak <input type="range" data-demo="time" min="0" max="13" value="1"><output data-demo="time-value"></output></label>
+  <div class="decay-parameters">
+    <label for="decay-demo-weight">Initial transient share (w)<output for="decay-demo-weight" data-demo="weight-value"></output>
+      <input id="decay-demo-weight" type="range" data-demo="weight" min="0" max="1" step="0.01" value="0.30">
+      <small></small>
+    </label>
+    <label for="decay-demo-rate">Exponential rate (λ)<output for="decay-demo-rate" data-demo="rate-value"></output>
+      <input id="decay-demo-rate" type="range" data-demo="rate" min="0.01" max="2" step="0.01" value="1.45">
+      <small></small>
+    </label>
+    <label for="decay-demo-exponent">Power-law exponent (k)<output for="decay-demo-exponent" data-demo="exponent-value"></output>
+      <input id="decay-demo-exponent" type="range" data-demo="exponent" min="0.05" max="2" step="0.01" value="0.80">
+      <small></small>
+    </label>
+  </div>
+  <span class="figure-credit"><span>Illustrative decay model</span><strong>stanichor.net · Dec 2026</strong></span>
+</div>

@@ -1,0 +1,5 @@
+{
+  "method": "Condition/project fixed Gaussian proposal coordinates at log(c)=0. For proposal construction only, not posterior inference. Exact mixture-t MH correction used.",
+  "source_posterior_sha256": "63d1ff81892bc70891836d078d54330e5a12816142a310f218cd5f9f4bb4dd76",
+  "source_proposals_sha256": "cdd3e4a24cb470bfd2a8514d08d08538c517ed5bfef00266f99062b1aaa6fc0f"
+}

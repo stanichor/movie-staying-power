@@ -1,0 +1,278 @@
+{
+  "summary_row": {
+    "lambda": {
+      "effect": {
+        "mean": -0.1898195787507745,
+        "median": -0.1905220639554721,
+        "lower_90": -0.3646398134404093,
+        "upper_90": -0.012593777574922046,
+        "probability_positive": 0.03987447845257091,
+        "probability_negative": 0.9601255215474299
+      },
+      "adjusted_pairs": [
+        {
+          "original": "The Hunger Games (2012)",
+          "sequel": "The Hunger Games: Catching Fire (2013)",
+          "adjusted_difference": 0.5384420231376691
+        },
+        {
+          "original": "Frozen (2013)",
+          "sequel": "Frozen II (2019)",
+          "adjusted_difference": 0.038243295542915307
+        },
+        {
+          "original": "The Hobbit: An Unexpected Journey (2012)",
+          "sequel": "The Hobbit: The Desolation of Smaug (2013)",
+          "adjusted_difference": -0.28647178491840075
+        },
+        {
+          "original": "National Treasure (2004)",
+          "sequel": "National Treasure: Book of Secrets (2007)",
+          "adjusted_difference": 0.23416168499466783
+        },
+        {
+          "original": "Twilight (2008)",
+          "sequel": "The Twilight Saga: New Moon (2009)",
+          "adjusted_difference": -0.08833219724346282
+        },
+        {
+          "original": "The Avengers (2012)",
+          "sequel": "Avengers: Age of Ultron (2015)",
+          "adjusted_difference": -0.16889765513499852
+        },
+        {
+          "original": "Wonder Woman (2017)",
+          "sequel": "Wonder Woman 1984 (2020)",
+          "adjusted_difference": 0.06296803470356338
+        },
+        {
+          "original": "The Hangover (2009)",
+          "sequel": "The Hangover Part II (2011)",
+          "adjusted_difference": -0.08309124016468117
+        },
+        {
+          "original": "The Incredibles (2004)",
+          "sequel": "Incredibles 2 (2018)",
+          "adjusted_difference": -0.3247370668827465
+        },
+        {
+          "original": "Inside Out (2015)",
+          "sequel": "Inside Out 2 (2024)",
+          "adjusted_difference": -0.3434195846237278
+        },
+        {
+          "original": "Despicable Me (2010)",
+          "sequel": "Despicable Me 2 (2013)",
+          "adjusted_difference": -0.4906684537901405
+        },
+        {
+          "original": "Spider-Man: Homecoming (2017)",
+          "sequel": "Spider-Man: Far from Home (2019)",
+          "adjusted_difference": -0.1721240629985647
+        },
+        {
+          "original": "Alvin and the Chipmunks (2007)",
+          "sequel": "Alvin and the Chipmunks: The Squeakquel (2009)",
+          "adjusted_difference": -0.3661250486128878
+        },
+        {
+          "original": "Deadpool (2016)",
+          "sequel": "Deadpool 2 (2018)",
+          "adjusted_difference": -0.4878613553272213
+        },
+        {
+          "original": "Guardians of the Galaxy (2014)",
+          "sequel": "Guardians of the Galaxy Vol. 2 (2017)",
+          "adjusted_difference": -0.2491372773811315
+        },
+        {
+          "original": "Avatar (2009)",
+          "sequel": "Avatar: The Way of Water (2022)",
+          "adjusted_difference": -0.033295269619730644
+        },
+        {
+          "original": "Cars (2006)",
+          "sequel": "Cars 2 (2011)",
+          "adjusted_difference": 0.04859156867608477
+        },
+        {
+          "original": "Madagascar (2005)",
+          "sequel": "Madagascar: Escape 2 Africa (2008)",
+          "adjusted_difference": -0.4237926225505612
+        },
+        {
+          "original": "Iron Man (2008)",
+          "sequel": "Iron Man 2 (2010)",
+          "adjusted_difference": -0.23735984056540246
+        },
+        {
+          "original": "Sing (2016)",
+          "sequel": "Sing 2 (2021)",
+          "adjusted_difference": -0.48540264721531656
+        },
+        {
+          "original": "Transformers (2007)",
+          "sequel": "Transformers: Revenge of the Fallen (2009)",
+          "adjusted_difference": -0.12924925609848908
+        },
+        {
+          "original": "Sonic the Hedgehog (2020)",
+          "sequel": "Sonic the Hedgehog 2 (2022)",
+          "adjusted_difference": -0.2690170828979124
+        },
+        {
+          "original": "Black Panther (2018)",
+          "sequel": "Black Panther: Wakanda Forever (2022)",
+          "adjusted_difference": -0.08569149278503893
+        },
+        {
+          "original": "Casino Royale (2006)",
+          "sequel": "Quantum of Solace (2008)",
+          "adjusted_difference": -0.5219203901628335
+        },
+        {
+          "original": "Batman Begins (2005)",
+          "sequel": "The Dark Knight (2008)",
+          "adjusted_difference": 0.15522534763425502
+        }
+      ]
+    },
+    "k": {
+      "effect": {
+        "mean": 0.2648173014144979,
+        "median": 0.26414785387812634,
+        "lower_90": 0.1473833114753628,
+        "upper_90": 0.38479603438033794,
+        "probability_positive": 0.9998280476176562,
+        "probability_negative": 0.0001719523823436814
+      },
+      "adjusted_pairs": [
+        {
+          "original": "The Hunger Games (2012)",
+          "sequel": "The Hunger Games: Catching Fire (2013)",
+          "adjusted_difference": 0.7109451158823131
+        },
+        {
+          "original": "Frozen (2013)",
+          "sequel": "Frozen II (2019)",
+          "adjusted_difference": 0.44415705373667175
+        },
+        {
+          "original": "The Hobbit: An Unexpected Journey (2012)",
+          "sequel": "The Hobbit: The Desolation of Smaug (2013)",
+          "adjusted_difference": 0.4399451266873888
+        },
+        {
+          "original": "National Treasure (2004)",
+          "sequel": "National Treasure: Book of Secrets (2007)",
+          "adjusted_difference": 0.4067871149000599
+        },
+        {
+          "original": "Twilight (2008)",
+          "sequel": "The Twilight Saga: New Moon (2009)",
+          "adjusted_difference": 0.3949605702683735
+        },
+        {
+          "original": "The Avengers (2012)",
+          "sequel": "Avengers: Age of Ultron (2015)",
+          "adjusted_difference": 0.3771923456851235
+        },
+        {
+          "original": "Wonder Woman (2017)",
+          "sequel": "Wonder Woman 1984 (2020)",
+          "adjusted_difference": 0.34716294986709484
+        },
+        {
+          "original": "The Hangover (2009)",
+          "sequel": "The Hangover Part II (2011)",
+          "adjusted_difference": 0.3239482834381088
+        },
+        {
+          "original": "The Incredibles (2004)",
+          "sequel": "Incredibles 2 (2018)",
+          "adjusted_difference": 0.31870378041287206
+        },
+        {
+          "original": "Inside Out (2015)",
+          "sequel": "Inside Out 2 (2024)",
+          "adjusted_difference": 0.309303943415507
+        },
+        {
+          "original": "Despicable Me (2010)",
+          "sequel": "Despicable Me 2 (2013)",
+          "adjusted_difference": 0.2959155070128481
+        },
+        {
+          "original": "Spider-Man: Homecoming (2017)",
+          "sequel": "Spider-Man: Far from Home (2019)",
+          "adjusted_difference": 0.288500941216545
+        },
+        {
+          "original": "Alvin and the Chipmunks (2007)",
+          "sequel": "Alvin and the Chipmunks: The Squeakquel (2009)",
+          "adjusted_difference": 0.283398555241996
+        },
+        {
+          "original": "Deadpool (2016)",
+          "sequel": "Deadpool 2 (2018)",
+          "adjusted_difference": 0.2674599045566386
+        },
+        {
+          "original": "Guardians of the Galaxy (2014)",
+          "sequel": "Guardians of the Galaxy Vol. 2 (2017)",
+          "adjusted_difference": 0.23454771793287468
+        },
+        {
+          "original": "Avatar (2009)",
+          "sequel": "Avatar: The Way of Water (2022)",
+          "adjusted_difference": 0.2161578636188703
+        },
+        {
+          "original": "Cars (2006)",
+          "sequel": "Cars 2 (2011)",
+          "adjusted_difference": 0.19570201597443956
+        },
+        {
+          "original": "Madagascar (2005)",
+          "sequel": "Madagascar: Escape 2 Africa (2008)",
+          "adjusted_difference": 0.18594190327280968
+        },
+        {
+          "original": "Iron Man (2008)",
+          "sequel": "Iron Man 2 (2010)",
+          "adjusted_difference": 0.1839006901406855
+        },
+        {
+          "original": "Sing (2016)",
+          "sequel": "Sing 2 (2021)",
+          "adjusted_difference": 0.1492262012800271
+        },
+        {
+          "original": "Transformers (2007)",
+          "sequel": "Transformers: Revenge of the Fallen (2009)",
+          "adjusted_difference": 0.12265087050265108
+        },
+        {
+          "original": "Sonic the Hedgehog (2020)",
+          "sequel": "Sonic the Hedgehog 2 (2022)",
+          "adjusted_difference": 0.11951025861741929
+        },
+        {
+          "original": "Black Panther (2018)",
+          "sequel": "Black Panther: Wakanda Forever (2022)",
+          "adjusted_difference": 0.09728063794950376
+        },
+        {
+          "original": "Casino Royale (2006)",
+          "sequel": "Quantum of Solace (2008)",
+          "adjusted_difference": 0.06931109484102942
+        },
+        {
+          "original": "Batman Begins (2005)",
+          "sequel": "The Dark Knight (2008)",
+          "adjusted_difference": -0.06192749591498509
+        }
+      ]
+    }
+  }
+}

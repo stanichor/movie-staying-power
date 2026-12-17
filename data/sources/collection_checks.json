@@ -1,0 +1,15 @@
+{
+  "candidate_rows": 42186,
+  "source_files_verified": 485,
+  "frozen_inputs_verified": 6,
+  "topic_quality_audits_verified": 1,
+  "raw_to_scaled_values_verified": true,
+  "candidate_accounting_verified": true,
+  "full_chronology_verified": true,
+  "validation_exports_excluded_from_selected_data": true,
+  "statuses": {
+    "rounded_positive": 42088,
+    "reported_zero_low_volume_or_noise": 97,
+    "below_one": 1
+  }
+}

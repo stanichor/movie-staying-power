@@ -1,0 +1,99 @@
+.movie-year-chart .hype-panels {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px 4%;
+  margin: 16px 0;
+}
+.movie-year-chart .hype-panel {
+  position: relative;
+  min-width: 0;
+  font-size: clamp(14px,2cqi,18px);
+}
+.movie-year-chart strong { color: inherit; }
+.movie-year-chart .population-stage { margin: 4px 0 8px; -webkit-tap-highlight-color: transparent; }
+.movie-year-chart .population-stage svg { overflow: hidden; }
+.movie-year-chart .population-stage:focus-visible { outline: 2px solid #225fc5; outline-offset: 2px; }
+.movie-year-chart .population-tip {
+  z-index: 2;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 168px;
+  max-width: min(100%,255px);
+}
+.movie-year-chart .population-tip span, .movie-year-chart .hype-caption, .movie-year-chart .hype-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.movie-year-chart .hype-caption {
+  align-items: center;
+  justify-content: space-evenly;
+  font-size: clamp(13px,1.8cqi,16px);
+}
+.movie-year-chart .hype-key, .movie-year-chart .hype-stats { color: #506981; }
+.movie-year-chart .hype-key { font-size: .95em; }
+.movie-year-chart .hype-key::before {
+  content: '';
+  display: inline-block;
+  width: 2.4em;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-top: 2.5px solid #225fc5;
+  box-shadow: 0 0 0 4px #d8e7fb;
+}
+.movie-year-chart .hype-stats { flex-wrap: wrap; font-size: clamp(12px,1.6cqi,14px); margin-bottom: 10px; }
+.movie-year-chart .population-controls { gap: 6px 16px; }
+.movie-year-chart .population-controls select { width: min(100%,245px); min-width: 0; }
+.movie-year-chart .population-details { flex: 1 1 260px; color: #506981; }
+.movie-year-chart .population-details.active { color: #225fc5; font-weight: 600; }
+.movie-year-chart .population-details.active::before {
+  content: '';
+  display: inline-block;
+  width: 1.7em;
+  border-top: 2px dashed;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@container (max-width: 620px) {
+  .movie-year-chart .hype-panels { grid-template-columns: minmax(0,1fr); }
+  .movie-year-chart .hype-panel { width: 100%; max-width: 430px; margin: auto; }
+  .movie-year-chart .population-controls select { width: 100%; font-size: 16px; }
+}
+
+.movie-year-chart .hype-duration { white-space: nowrap; }
+.movie-year-chart [data-film] { cursor: pointer; }
+@container (max-width: 690px) {
+  .movie-k .hype-caption { font-size: 12px; gap: 4px; }
+}
+
+/* Peak interest and decay share a horizontal scale across the two panels. */
+.movie-peak-decay .hype-panels { row-gap: 8px; margin-bottom: 6px; }
+.movie-peak-decay .pair-label {
+  display: block;
+  margin: 4px 0 8px;
+  font-size: clamp(13px,1.8cqi,16px);
+  color: #506981;
+}
+.movie-peak-decay .pair-axis, .movie-peak-decay .pair-mobile-axis {
+  text-align: center;
+  font-size: clamp(13px,1.8cqi,16px);
+  font-weight: 700;
+}
+.movie-peak-decay .pair-axis { grid-column: 1/-1; grid-row: 2; }
+.movie-peak-decay .pair-mobile-axis { display: none; }
+.movie-peak-decay .pair-stat {
+  grid-row: 3;
+  white-space: pre-wrap;
+  text-align: center;
+  font-size: clamp(12px,1.65cqi,14px);
+  font-weight: 650;
+}
+.movie-peak-decay .population-stage { margin-bottom: 0; }
+.movie-peak-decay .population-tip { max-width: min(100%,280px); }
+.movie-peak-decay > .hype-caption { margin-bottom: 12px; }
+@container (max-width: 620px) {
+  .movie-peak-decay .pair-axis { display: none; }
+  .movie-peak-decay .pair-mobile-axis { display: block; }
+  .movie-peak-decay .pair-stat { grid-row: auto; }
+  .movie-peak-decay .hype-panel:nth-child(3) { margin-top: 12px; }
+}

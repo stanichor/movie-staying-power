@@ -1,0 +1,317 @@
+[
+  {
+    "year": 2004,
+    "movies": [
+      "Shrek 2",
+      "Spider-Man 2",
+      "The Passion of the Christ",
+      "Meet the Fockers",
+      "The Incredibles",
+      "Harry Potter and the Prisoner of Azkaban",
+      "The Day After Tomorrow",
+      "The Bourne Supremacy",
+      "National Treasure",
+      "The Polar Express"
+    ]
+  },
+  {
+    "year": 2005,
+    "movies": [
+      "Star Wars: Episode III - Revenge of the Sith",
+      "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+      "Harry Potter and the Goblet of Fire",
+      "War of the Worlds",
+      "King Kong",
+      "Wedding Crashers",
+      "Charlie and the Chocolate Factory",
+      "Batman Begins",
+      "Madagascar",
+      "Mr. & Mrs. Smith"
+    ]
+  },
+  {
+    "year": 2006,
+    "movies": [
+      "Pirates of the Caribbean: Dead Man's Chest",
+      "Night at the Museum",
+      "Cars",
+      "X-Men: The Last Stand",
+      "The Da Vinci Code",
+      "Superman Returns",
+      "Happy Feet",
+      "Ice Age: The Meltdown",
+      "Casino Royale",
+      "The Pursuit of Happyness"
+    ]
+  },
+  {
+    "year": 2007,
+    "movies": [
+      "Spider-Man 3",
+      "Shrek the Third",
+      "Transformers",
+      "Pirates of the Caribbean: At World's End",
+      "Harry Potter and the Order of the Phoenix",
+      "I Am Legend",
+      "The Bourne Ultimatum",
+      "National Treasure: Book of Secrets",
+      "Alvin and the Chipmunks",
+      "300"
+    ]
+  },
+  {
+    "year": 2008,
+    "movies": [
+      "The Dark Knight",
+      "Iron Man",
+      "Indiana Jones and the Kingdom of the Crystal Skull",
+      "Hancock",
+      "WALL-E",
+      "Kung Fu Panda",
+      "Twilight",
+      "Madagascar: Escape 2 Africa",
+      "Quantum of Solace",
+      "Horton Hears a Who!"
+    ]
+  },
+  {
+    "year": 2009,
+    "movies": [
+      "Avatar",
+      "Transformers: Revenge of the Fallen",
+      "Harry Potter and the Half-Blood Prince",
+      "The Twilight Saga: New Moon",
+      "Up",
+      "The Hangover",
+      "Star Trek",
+      "The Blind Side",
+      "Alvin and the Chipmunks: The Squeakquel",
+      "Sherlock Holmes"
+    ]
+  },
+  {
+    "year": 2010,
+    "movies": [
+      "Toy Story 3",
+      "Alice in Wonderland",
+      "Iron Man 2",
+      "The Twilight Saga: Eclipse",
+      "Harry Potter and the Deathly Hallows: Part 1",
+      "Inception",
+      "Despicable Me",
+      "Shrek Forever After",
+      "How to Train Your Dragon",
+      "Tangled"
+    ]
+  },
+  {
+    "year": 2011,
+    "movies": [
+      "Harry Potter and the Deathly Hallows: Part 2",
+      "Transformers: Dark of the Moon",
+      "The Twilight Saga: Breaking Dawn - Part 1",
+      "The Hangover Part II",
+      "Pirates of the Caribbean: On Stranger Tides",
+      "Fast Five",
+      "Mission: Impossible - Ghost Protocol",
+      "Cars 2",
+      "Sherlock Holmes: A Game of Shadows",
+      "Thor"
+    ]
+  },
+  {
+    "year": 2012,
+    "movies": [
+      "The Avengers",
+      "The Dark Knight Rises",
+      "The Hunger Games",
+      "Skyfall",
+      "The Hobbit: An Unexpected Journey",
+      "The Twilight Saga: Breaking Dawn - Part 2",
+      "The Amazing Spider-Man",
+      "Brave",
+      "Ted",
+      "Madagascar 3: Europe's Most Wanted"
+    ]
+  },
+  {
+    "year": 2013,
+    "movies": [
+      "The Hunger Games: Catching Fire",
+      "Iron Man 3",
+      "Frozen",
+      "Despicable Me 2",
+      "Man of Steel",
+      "Gravity",
+      "Monsters University",
+      "The Hobbit: The Desolation of Smaug",
+      "Fast & Furious 6",
+      "Oz the Great and Powerful"
+    ]
+  },
+  {
+    "year": 2014,
+    "movies": [
+      "American Sniper",
+      "The Hunger Games: Mockingjay - Part 1",
+      "Guardians of the Galaxy",
+      "Captain America: The Winter Soldier",
+      "The Lego Movie",
+      "The Hobbit: The Battle of the Five Armies",
+      "Transformers: Age of Extinction",
+      "Maleficent",
+      "X-Men: Days of Future Past",
+      "Big Hero 6"
+    ]
+  },
+  {
+    "year": 2015,
+    "movies": [
+      "Star Wars: Episode VII - The Force Awakens",
+      "Jurassic World",
+      "Avengers: Age of Ultron",
+      "Inside Out",
+      "Furious 7",
+      "Minions",
+      "The Hunger Games: Mockingjay - Part 2",
+      "The Martian",
+      "Cinderella",
+      "Spectre"
+    ]
+  },
+  {
+    "year": 2016,
+    "movies": [
+      "Rogue One: A Star Wars Story",
+      "Finding Dory",
+      "Captain America: Civil War",
+      "The Secret Life of Pets",
+      "The Jungle Book",
+      "Deadpool",
+      "Zootopia",
+      "Batman v Superman: Dawn of Justice",
+      "Suicide Squad",
+      "Sing"
+    ]
+  },
+  {
+    "year": 2017,
+    "movies": [
+      "Star Wars: Episode VIII - The Last Jedi",
+      "Beauty and the Beast",
+      "Wonder Woman",
+      "Jumanji: Welcome to the Jungle",
+      "Guardians of the Galaxy Vol. 2",
+      "Spider-Man: Homecoming",
+      "It",
+      "Thor: Ragnarok",
+      "Despicable Me 3",
+      "Justice League"
+    ]
+  },
+  {
+    "year": 2018,
+    "movies": [
+      "Black Panther",
+      "Avengers: Infinity War",
+      "Incredibles 2",
+      "Jurassic World: Fallen Kingdom",
+      "Aquaman",
+      "Deadpool 2",
+      "The Grinch",
+      "Mission: Impossible - Fallout",
+      "Ant-Man and the Wasp",
+      "Bohemian Rhapsody"
+    ]
+  },
+  {
+    "year": 2019,
+    "movies": [
+      "Avengers: Endgame",
+      "The Lion King",
+      "Star Wars: Episode IX - The Rise of Skywalker",
+      "Frozen II",
+      "Toy Story 4",
+      "Captain Marvel",
+      "Spider-Man: Far from Home",
+      "Aladdin",
+      "Joker",
+      "Jumanji: The Next Level"
+    ]
+  },
+  {
+    "year": 2020,
+    "movies": [
+      "Bad Boys for Life",
+      "Sonic the Hedgehog",
+      "Birds of Prey",
+      "Dolittle",
+      "The Invisible Man",
+      "The Call of the Wild",
+      "Onward",
+      "The Croods: A New Age",
+      "Tenet",
+      "Wonder Woman 1984"
+    ]
+  },
+  {
+    "year": 2021,
+    "movies": [
+      "Spider-Man: No Way Home",
+      "Shang-Chi and the Legend of the Ten Rings",
+      "Venom: Let There Be Carnage",
+      "Black Widow",
+      "F9: The Fast Saga",
+      "Eternals",
+      "Sing 2",
+      "No Time to Die",
+      "A Quiet Place Part II",
+      "Ghostbusters: Afterlife"
+    ]
+  },
+  {
+    "year": 2022,
+    "movies": [
+      "Top Gun: Maverick",
+      "Avatar: The Way of Water",
+      "Black Panther: Wakanda Forever",
+      "Doctor Strange in the Multiverse of Madness",
+      "Jurassic World Dominion",
+      "Minions: The Rise of Gru",
+      "The Batman",
+      "Thor: Love and Thunder",
+      "Sonic the Hedgehog 2",
+      "Puss in Boots: The Last Wish"
+    ]
+  },
+  {
+    "year": 2023,
+    "movies": [
+      "Barbie",
+      "The Super Mario Bros. Movie",
+      "Spider-Man: Across the Spider-Verse",
+      "Guardians of the Galaxy Vol. 3",
+      "Oppenheimer",
+      "The Little Mermaid",
+      "Wonka",
+      "Ant-Man and the Wasp: Quantumania",
+      "John Wick: Chapter 4",
+      "Sound of Freedom"
+    ]
+  },
+  {
+    "year": 2024,
+    "movies": [
+      "Inside Out 2",
+      "Deadpool & Wolverine",
+      "Wicked",
+      "Moana 2",
+      "Despicable Me 4",
+      "Beetlejuice Beetlejuice",
+      "Dune: Part Two",
+      "Twisters",
+      "Mufasa: The Lion King",
+      "Sonic the Hedgehog 3"
+    ]
+  }
+]

@@ -1,0 +1,468 @@
+{
+  "adjusted": {
+    "note": "Adjusted for release year, peak interest, IMDb rating and inflation-adjusted production budget.",
+    "layout": {
+      "The Hunger Games": [
+        705,
+        203,
+        "right"
+      ],
+      "Frozen": [
+        495,
+        251,
+        "left"
+      ],
+      "The Hobbit": [
+        251,
+        246,
+        "right"
+      ],
+      "National Treasure": [
+        593,
+        277,
+        "left"
+      ],
+      "Wonder Woman": [
+        514,
+        337,
+        "left"
+      ],
+      "Cars": [
+        505,
+        399,
+        "left"
+      ],
+      "Despicable Me": [
+        158,
+        318,
+        "left"
+      ],
+      "Casino Royale": [
+        177,
+        454,
+        "left"
+      ],
+      "Batman Begins": [
+        557,
+        505,
+        "left"
+      ],
+      "Twilight": [
+        374,
+        269,
+        "right"
+      ]
+    },
+    "estimates": [
+      [
+        -0.3646398134404093,
+        -0.1905220639554721,
+        -0.012593777574922046
+      ],
+      [
+        0.1473833114753628,
+        0.26414785387812634,
+        0.38479603438033794
+      ]
+    ]
+  },
+  "unadjusted": {
+    "note": "Each difference is the first sequel’s fitted decay rate or exponent minus the original’s.",
+    "layout": {
+      "The Hunger Games": [
+        625,
+        215,
+        "right"
+      ],
+      "Frozen": [
+        493,
+        242,
+        "right"
+      ],
+      "The Hobbit": [
+        289,
+        247,
+        "right"
+      ],
+      "National Treasure": [
+        606,
+        295,
+        "left"
+      ],
+      "Wonder Woman": [
+        653,
+        267,
+        "right"
+      ],
+      "Cars": [
+        644,
+        369,
+        "left"
+      ],
+      "Despicable Me": [
+        221,
+        296,
+        "right"
+      ],
+      "Casino Royale": [
+        251,
+        422,
+        "right"
+      ],
+      "Batman Begins": [
+        611,
+        454,
+        "left"
+      ],
+      "Sing": [
+        117,
+        502,
+        "left"
+      ],
+      "Black Panther": [
+        337,
+        501,
+        "right"
+      ]
+    },
+    "estimates": [
+      [
+        -0.19454167045296514,
+        -0.10084604091571711,
+        -0.0011540651167239986
+      ],
+      [
+        0.19209767762187824,
+        0.2540457280439596,
+        0.3150102770989213
+      ]
+    ]
+  },
+  "pairs": [
+    {
+      "original": "The Hunger Games (2012)",
+      "sequel": "The Hunger Games: Catching Fire (2013)",
+      "title": "The Hunger Games",
+      "adjusted": [
+        0.5384420231376691,
+        0.7109451158823131
+      ],
+      "unadjusted": [
+        0.39608463925767334,
+        0.5374143448217978
+      ]
+    },
+    {
+      "original": "Frozen (2013)",
+      "sequel": "Frozen II (2019)",
+      "title": "Frozen",
+      "adjusted": [
+        0.038243295542915307,
+        0.44415705373667175
+      ],
+      "unadjusted": [
+        0.13002998988625078,
+        0.4380916073415313
+      ]
+    },
+    {
+      "original": "The Hobbit: An Unexpected Journey (2012)",
+      "sequel": "The Hobbit: The Desolation of Smaug (2013)",
+      "title": "The Hobbit",
+      "adjusted": [
+        -0.28647178491840075,
+        0.4399451266873888
+      ],
+      "unadjusted": [
+        -0.2352787829418182,
+        0.4580360663094256
+      ]
+    },
+    {
+      "original": "National Treasure (2004)",
+      "sequel": "National Treasure: Book of Secrets (2007)",
+      "title": "National Treasure",
+      "adjusted": [
+        0.23416168499466783,
+        0.4067871149000599
+      ],
+      "unadjusted": [
+        0.27764909441441166,
+        0.3734635020240292
+      ]
+    },
+    {
+      "original": "Twilight (2008)",
+      "sequel": "The Twilight Saga: New Moon (2009)",
+      "title": "Twilight",
+      "adjusted": [
+        -0.08833219724346282,
+        0.3949605702683735
+      ],
+      "unadjusted": [
+        -0.1188112893955848,
+        0.2840380692745281
+      ]
+    },
+    {
+      "original": "The Avengers (2012)",
+      "sequel": "Avengers: Age of Ultron (2015)",
+      "title": "The Avengers",
+      "adjusted": [
+        -0.16889765513499852,
+        0.3771923456851235
+      ],
+      "unadjusted": [
+        -0.11557123436500061,
+        0.30466294915269587
+      ]
+    },
+    {
+      "original": "Wonder Woman (2017)",
+      "sequel": "Wonder Woman 1984 (2020)",
+      "title": "Wonder Woman",
+      "adjusted": [
+        0.06296803470356338,
+        0.34716294986709484
+      ],
+      "unadjusted": [
+        0.43616494552061214,
+        0.5136198034692088
+      ]
+    },
+    {
+      "original": "The Hangover (2009)",
+      "sequel": "The Hangover Part II (2011)",
+      "title": "The Hangover",
+      "adjusted": [
+        -0.08309124016468117,
+        0.3239482834381088
+      ],
+      "unadjusted": [
+        0.22054979244138684,
+        0.43547634776072386
+      ]
+    },
+    {
+      "original": "The Incredibles (2004)",
+      "sequel": "Incredibles 2 (2018)",
+      "title": "The Incredibles",
+      "adjusted": [
+        -0.3247370668827465,
+        0.31870378041287206
+      ],
+      "unadjusted": [
+        -0.02136566409938334,
+        0.3826799858760799
+      ]
+    },
+    {
+      "original": "Inside Out (2015)",
+      "sequel": "Inside Out 2 (2024)",
+      "title": "Inside Out",
+      "adjusted": [
+        -0.3434195846237278,
+        0.309303943415507
+      ],
+      "unadjusted": [
+        -0.1871693410010749,
+        0.3279903198346643
+      ]
+    },
+    {
+      "original": "Despicable Me (2010)",
+      "sequel": "Despicable Me 2 (2013)",
+      "title": "Despicable Me",
+      "adjusted": [
+        -0.4906684537901405,
+        0.2959155070128481
+      ],
+      "unadjusted": [
+        -0.37237039310777054,
+        0.3551176782137948
+      ]
+    },
+    {
+      "original": "Spider-Man: Homecoming (2017)",
+      "sequel": "Spider-Man: Far from Home (2019)",
+      "title": "Spider-Man: Homecoming",
+      "adjusted": [
+        -0.1721240629985647,
+        0.288500941216545
+      ],
+      "unadjusted": [
+        -0.13190693056915148,
+        0.3121309744652234
+      ]
+    },
+    {
+      "original": "Alvin and the Chipmunks (2007)",
+      "sequel": "Alvin and the Chipmunks: The Squeakquel (2009)",
+      "title": "Alvin and the Chipmunks",
+      "adjusted": [
+        -0.3661250486128878,
+        0.283398555241996
+      ],
+      "unadjusted": [
+        -0.29507351097747914,
+        0.262614937659531
+      ]
+    },
+    {
+      "original": "Deadpool (2016)",
+      "sequel": "Deadpool 2 (2018)",
+      "title": "Deadpool",
+      "adjusted": [
+        -0.4878613553272213,
+        0.2674599045566386
+      ],
+      "unadjusted": [
+        -0.46355789529528724,
+        0.18360794675396852
+      ]
+    },
+    {
+      "original": "Guardians of the Galaxy (2014)",
+      "sequel": "Guardians of the Galaxy Vol. 2 (2017)",
+      "title": "Guardians of the Galaxy",
+      "adjusted": [
+        -0.2491372773811315,
+        0.23454771793287468
+      ],
+      "unadjusted": [
+        -0.23875599590006502,
+        0.17354994133689505
+      ]
+    },
+    {
+      "original": "Avatar (2009)",
+      "sequel": "Avatar: The Way of Water (2022)",
+      "title": "Avatar",
+      "adjusted": [
+        -0.033295269619730644,
+        0.2161578636188703
+      ],
+      "unadjusted": [
+        -0.033332737723431344,
+        0.03013741724406238
+      ]
+    },
+    {
+      "original": "Cars (2006)",
+      "sequel": "Cars 2 (2011)",
+      "title": "Cars",
+      "adjusted": [
+        0.04859156867608477,
+        0.19570201597443956
+      ],
+      "unadjusted": [
+        0.3295847332457586,
+        0.24532828413803998
+      ]
+    },
+    {
+      "original": "Madagascar (2005)",
+      "sequel": "Madagascar: Escape 2 Africa (2008)",
+      "title": "Madagascar",
+      "adjusted": [
+        -0.4237926225505612,
+        0.18594190327280968
+      ],
+      "unadjusted": [
+        -0.31209514364141056,
+        0.18249542913562555
+      ]
+    },
+    {
+      "original": "Iron Man (2008)",
+      "sequel": "Iron Man 2 (2010)",
+      "title": "Iron Man",
+      "adjusted": [
+        -0.23735984056540246,
+        0.1839006901406855
+      ],
+      "unadjusted": [
+        -0.14108255264784053,
+        0.197727427948458
+      ]
+    },
+    {
+      "original": "Sing (2016)",
+      "sequel": "Sing 2 (2021)",
+      "title": "Sing",
+      "adjusted": [
+        -0.48540264721531656,
+        0.1492262012800271
+      ],
+      "unadjusted": [
+        -0.6537696578585583,
+        -0.05355386705216325
+      ]
+    },
+    {
+      "original": "Transformers (2007)",
+      "sequel": "Transformers: Revenge of the Fallen (2009)",
+      "title": "Transformers",
+      "adjusted": [
+        -0.12924925609848908,
+        0.12265087050265108
+      ],
+      "unadjusted": [
+        0.009535198731090988,
+        0.13079790734883
+      ]
+    },
+    {
+      "original": "Sonic the Hedgehog (2020)",
+      "sequel": "Sonic the Hedgehog 2 (2022)",
+      "title": "Sonic the Hedgehog",
+      "adjusted": [
+        -0.2690170828979124,
+        0.11951025861741929
+      ],
+      "unadjusted": [
+        -0.3146853721423205,
+        0.065206060424848
+      ]
+    },
+    {
+      "original": "Black Panther (2018)",
+      "sequel": "Black Panther: Wakanda Forever (2022)",
+      "title": "Black Panther",
+      "adjusted": [
+        -0.08569149278503893,
+        0.09728063794950376
+      ],
+      "unadjusted": [
+        -0.1445430178618815,
+        -0.05869915435752571
+      ]
+    },
+    {
+      "original": "Casino Royale (2006)",
+      "sequel": "Quantum of Solace (2008)",
+      "title": "Casino Royale",
+      "adjusted": [
+        -0.5219203901628335,
+        0.06931109484102942
+      ],
+      "unadjusted": [
+        -0.2805933094026435,
+        0.10366920864877971
+      ]
+    },
+    {
+      "original": "Batman Begins (2005)",
+      "sequel": "The Dark Knight (2008)",
+      "title": "Batman Begins",
+      "adjusted": [
+        0.15522534763425502,
+        -0.06192749591498509
+      ],
+      "unadjusted": [
+        0.2604657786057478,
+        0.058529884046091274
+      ]
+    }
+  ]
+}

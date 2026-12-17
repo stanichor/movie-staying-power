@@ -1,0 +1,106 @@
+{
+  "movies": 206,
+  "observations": 42673,
+  "missing_states": 37,
+  "sampled_dimensions": 1283,
+  "sources": {
+    "data/decay/linked/post_peak_trajectory.csv": "598d58f0d56eddc9b3baec49611d95c2769e290536cca442546fac1508b9a480",
+    "data/decay/linked/movie_quality.json": "f0ba90192603e7f9435c8512ea005e5bca451dfc2f39ca687b889759c5db81a3",
+    "data/weekly/release_dates.json": "0db547b626e28c1c6ed54a04c7c03fa57a5de4da07082e60d14cfc32d67f8228"
+  },
+  "parameter_names": [
+    "log_level",
+    "log_rate",
+    "log_power_exponent",
+    "logit_weight",
+    "log_sigma"
+  ],
+  "population_location_prior": {
+    "mean": [
+      2.302585092994046,
+      -4.3177566391630915,
+      0.0,
+      0.0,
+      -2.3025850929940455
+    ],
+    "sd": [
+      1.5,
+      1.0,
+      1.0,
+      1.5,
+      0.5
+    ]
+  },
+  "population_scale_prior": {
+    "distribution": "HalfNormal",
+    "scale": [
+      1.5,
+      1.0,
+      1.0,
+      1.5,
+      0.5
+    ]
+  },
+  "rho_prior": "2*Beta(2,2)-1, independent across movies",
+  "missing_prior": "Same unit Student-t(4) missing innovations as the accepted free-c model",
+  "model": "Hierarchical exponential + power law + Student-t(4) AR(1), c fixed to one week; same other priors and data as accepted free-c fit.",
+  "arguments": {
+    "command": "fit",
+    "source": "main",
+    "fixed_c_one": true,
+    "attempt": "refined",
+    "resume_from": "main",
+    "interweave": true,
+    "discard_parent": false,
+    "burnin": 0,
+    "movie_steps": 8,
+    "conditional_nuts_movie": [
+      "Sonic the Hedgehog 3 (2024)",
+      "Frozen (2013)"
+    ],
+    "conditional_tune": 300,
+    "tune": 750,
+    "draws": 1500,
+    "block": 50,
+    "seed": 20261204,
+    "chains": 4,
+    "max_treedepth": 11
+  },
+  "sampler": "Blocked NUTS (47 population/missing dimensions) plus exact independent per-movie mixture-t Metropolis updates",
+  "model_source_sha256": "91baa47f25c380b1d5abf6bd84e587ebde721b9611b758a318268428dbe0ea27",
+  "source_posterior_sha256": "d361ec66b1da5b68bdd47ebdc1481a4005cb4d9e48a23e5a4d55a2e4d26a5f1c",
+  "status": "sampled",
+  "started_utc": "2026-12-02T22:16:32.395307+00:00",
+  "proposal_correction": "Each movie accepts with its exact conditional PyMC likelihood/prior difference plus reverse/forward proposal-density ratio; population held fixed. Conditional film Jacobians cancel. No prior or likelihood approximation.",
+  "energy_diagnostic": "BFMI uses energies of the NUTS population/missing block before movie MH updates.",
+  "fixed_parameters": {
+    "power_scale": 1.0
+  },
+  "conditional_nuts_density_and_gradients_verified": true,
+  "resumed_from": "main",
+  "previous_draws_per_chain": 2000,
+  "previous_posterior_sha256": "d361ec66b1da5b68bdd47ebdc1481a4005cb4d9e48a23e5a4d55a2e4d26a5f1c",
+  "conditional_movie_nuts_target_verified": true,
+  "stage": "sampling",
+  "completed_in_stage": 1500,
+  "elapsed_sampling_seconds": 464.6037071250612,
+  "draws_completed_per_chain": 1500,
+  "total_draws_per_chain": 3500,
+  "elapsed_seconds": 482.0778127500089,
+  "cumulative_elapsed_seconds": 1479.7280814999249,
+  "posterior_sha256": "196eb05e7a56c2a19be02ef10f70e6ef0f69ef70dc80c6b6d6cab3bd7f484141",
+  "diagnostics": {
+    "maximum_rhat": 1.0062506764413648,
+    "minimum_bulk_ess": 695.5003168195299,
+    "divergences": 0,
+    "bfmi_by_chain": [
+      1.6323056176481545,
+      1.665262824169533,
+      1.686407319044851,
+      1.6642260030326257
+    ],
+    "draws_at_depth_limit": 0,
+    "passes_basic_checks": true,
+    "focused_depth_limit_hits": 0
+  }
+}

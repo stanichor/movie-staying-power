@@ -1,0 +1,256 @@
+.movie-math { margin: 1.5rem 0; border: 1px solid #d0d7de; border-radius: 12px; overflow: hidden; }
+.movie-math > summary { padding: 1rem 1.25rem; background: #f6f8fa; cursor: pointer; font-weight: 600; }
+.movie-math > summary:hover { background: #edf2f7; }
+.movie-math > summary:focus-visible { outline: 2px solid #216b94; outline-offset: -3px; }
+.movie-math[open] > summary { border-bottom: 1px solid #d0d7de; }
+.movie-math-body { padding: 1.25rem; }
+.movie-math-body > :last-child { margin-bottom: 0; }
+/* The two illustrations share the white plotting surface of the article figures. */
+.movie-math .decay-figure {
+  container-type: inline-size;
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 3%;
+  background: white;
+  color: #112e48;
+  color-scheme: light;
+  font: 15px/1.35 system-ui,sans-serif;
+  font-variant-numeric: tabular-nums;
+  --blue: #205fc7;
+  --orange: #c74917;
+  --ink: #112e48;
+  --muted: #506980;
+  --grid: #dce6ef;
+}
+.movie-math .decay-figure [hidden], .movie-math .decay-figure[hidden] {display:none !important}
+.decay-figure :is(strong,b,output) {color:inherit}
+.decay-figure .figure-credit {
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px;
+  margin-top:15px; padding-top:10px; border-top:1px solid var(--grid);
+  color:var(--muted); font-size:12px;
+}
+.decay-figure .decay-plot {display:block; width:100%}
+.decay-comparison .decay-plot {cursor:crosshair; touch-action:pan-y pinch-zoom}
+.decay-figure :focus-visible {outline:2px solid var(--blue); outline-offset:3px}
+.decay-tools, .decay-key, .decay-time {
+  display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap;
+}
+.decay-tools {position:relative; margin:15px 0 10px; font-size:14px}
+.decay-tools > strong {margin-right:auto}
+.decay-key {gap:6px 16px; font-weight:650}
+.decay-key span::before {
+  content:''; display:inline-block; width:1.65em; vertical-align:middle;
+  border-top:3px solid; margin-right:.45em;
+}
+.decay-key span:first-child {color:var(--blue)}
+.decay-key span:last-child {color:var(--orange)}
+.decay-tools .decay-switch {display:flex}
+:root .site-content .movie-math .decay-figure :is(button,select) {
+  font:600 13px/1.3 system-ui,sans-serif; padding:7px 10px; margin:0;
+  background:white; color:var(--ink); border:1px solid #acc0d1; border-radius:5px; cursor:pointer;
+}
+:root .site-content .movie-math .decay-figure button:hover {background:#edf4fa}
+:root .site-content .movie-math .decay-switch button:first-child {border-radius:5px 0 0 5px}
+:root .site-content .movie-math .decay-switch button:last-child {border-radius:0 5px 5px 0; margin-left:-1px}
+:root .site-content .movie-math .decay-switch button[aria-pressed=true] {
+  color:white; background:var(--ink); border-color:var(--ink);
+}
+:root .site-content .movie-math .decay-figure label {color:var(--ink); font-size:14px}
+:root .site-content .movie-math .decay-tools label {color:var(--muted); font-size:13px}
+:root .site-content .movie-math .decay-figure .relevance-download {
+  background:none; border:0; padding:0; color:var(--muted); pointer-events:auto;
+  position:absolute; right:-7px; top:calc(.6em - 18px); width:36px; height:36px;
+  display:grid; place-items:center; cursor:pointer;
+}
+.decay-figure .decay-stage {display:block; position:relative}
+.decay-stage .population-tip {width:max-content; font-size:13px; z-index:1}
+.decay-stage .population-tip span {display:flex; justify-content:space-between; gap:12px}
+.decay-figure .decay-table {display:grid; margin-top:6px; font-size:14px; color:var(--muted)}
+.decay-table > span {
+  display:grid; grid-template-columns:1.65fr repeat(5,1fr);
+  border-top:1px solid var(--grid); align-items:stretch;
+}
+.decay-table > span:nth-child(2) {color:var(--blue)}
+.decay-table > span:last-child {color:var(--orange); border-bottom:1px solid var(--grid)}
+.decay-table > span > span {text-align:right; padding:6px 9px}
+.decay-table > span > span:first-child {text-align:left; font-weight:650}
+.decay-table > span > span:last-child {background:#edf4fa; font-weight:700}
+.decay-table > span:first-child {font-weight:600; font-size:.95em}
+.decay-panels, .decay-parameters {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px}
+.decay-panel {position:relative; color:var(--series); font-weight:700; font-size:clamp(13px,1.9cqi,16px)}
+.decay-panel + .decay-panel::before {
+  content:'+'; color:var(--muted); position:absolute; left:-24px; top:38%; font-size:24px; font-weight:500
+}
+.decay-panel:last-child::before {content:'='}
+.decay-panel output {display:block; text-align:center; font-size:clamp(17px,2.45cqi,22px)}
+.decay-panel svg {margin-top:4px}
+.decay-time {
+  padding:9px 12px; background:#edf4fa; margin:14px 0; font-weight:650; flex-wrap:nowrap;
+}
+.decay-time input {flex:1; min-width:0}
+.decay-time output {white-space:nowrap; text-align:right; min-width:5em}
+.decay-parameters {gap:22px; border-top:1px solid var(--grid); padding-top:14px}
+.decay-parameters label {display:grid; grid-template-columns:1fr auto; align-content:start; gap:8px 4px; font-weight:650}
+.decay-parameters :is(input,small) {grid-column:1/-1}
+.decay-parameters small {color:var(--muted); font-size:12.5px; font-weight:400}
+.decay-figure input[type=range] {display:block; margin:0; width:100%; accent-color:#324f6c; cursor:pointer}
+.movie-math .decay-model input[type=range]:hover:not(:focus-visible) {outline:none}
+.decay-parameters label:nth-child(2) input {accent-color:var(--blue)}
+.decay-parameters label:last-child input {accent-color:var(--orange)}
+@container (max-width:680px) {
+  .decay-parameters {grid-template-columns:1fr; gap:16px}
+  .decay-table > span > span {padding:6px 3px}
+  .decay-tools {gap:8px; font-size:13px}
+}
+@container (max-width:599px) {
+  .decay-panels {gap:7px; grid-template-columns:1fr}
+  .decay-panel {display:grid; grid-template-columns:29% 1fr; align-items:end; font-size:14px}
+  .decay-panel .decay-plot {grid-area:1/2/3/3; margin:0}
+  .decay-panel output {text-align:left; align-self:start; font-size:17px}
+  .decay-panel + .decay-panel::before {top:-16px; left:0; font-size:18px}
+  .decay-tools > strong {flex-basis:100%}
+  .decay-key {margin-right:auto}
+}
+@container (max-width:465px) {
+  .decay-figure .decay-table {font-size:12px}
+  .decay-table > span {grid-template-columns:1.85fr repeat(5,1fr)}
+  .decay-table > span > span {padding:6px 1px}
+  .decay-figure .decay-time {gap:5px; padding:8px 6px}
+  .decay-time output {min-width:4.5em}
+  .decay-figure .decay-panel {font-size:13px}
+  .decay-panel output {font-size:15px}
+}
+@media(max-width:540px) {
+  .movie-math-body {padding:.75rem}
+  .movie-math .decay-figure {margin-inline:-.65rem; padding:10px 8px}
+}
+.decay-figure .decay-table.vertical {font-size:13px}
+.decay-table.vertical > span {grid-template-columns:.6fr 1.3fr 1fr; color:var(--muted)}
+.decay-table.vertical > span > span {background:transparent; font-weight:inherit; padding:4px 6px}
+.decay-table.vertical > span > span:nth-child(2) {color:var(--blue)}
+.decay-table.vertical > span > span:last-child {color:var(--orange)}
+.decay-table.vertical > span:last-child {background:#edf4fa; font-weight:700}
+
+:root .site-content .decay-model .chart-data {color-scheme:light; --ui-text:#112e48; --ui-muted:#506980; --ui-surface:#fff; --ui-border:#dce6ef}
+:root .site-content .decay-model .chart-data :is(summary,caption) {color:var(--ink)}
+@container (min-width: 460px) and (max-width:599px) {
+  .decay-panel {grid-template-columns: 1fr 305px}
+}
+
+/* Movie curve explorer in the appendix */
+.curve-explorer {
+  --ink:#112e48; --muted:#506980; --grid:#dbe6ef;
+  container-type:inline-size; margin:1.5rem 0; padding:2.6% 3% 1.8%;
+  background:white; color:var(--ink); color-scheme:light;
+  font:15px/1.35 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+.curve-explorer *, .curve-explorer *::before {box-sizing:border-box}
+.curve-explorer [hidden] {display:none !important}
+.curve-explorer :is(strong,b,output) {color:inherit}
+.curve-explorer :focus-visible {outline:2px solid #205fc7; outline-offset:2px; z-index:1}
+.curve-heading, .curve-tools, .curve-legend, .curve-source, .curve-time, .curve-tools label, .curve-switch {
+  display:flex; align-items:center; gap:10px;
+}
+.curve-heading, .curve-tools, .curve-legend, .curve-source {flex-wrap:wrap}
+.curve-heading, .curve-source {justify-content:space-between}
+.curve-heading > strong {font-size:clamp(20px,2.7cqi,24px); line-height:1.2; letter-spacing:-.025em}
+.curve-note {font-size:14px; color:var(--muted); margin-top:6px}
+.site-content .curve-explorer :is(button,select) {
+  background:white; color:var(--ink); font:600 13px/1.27 system-ui,sans-serif;
+  cursor:pointer; border-radius:5px; border:1px solid #afc3d3; margin:0; padding:7px 10px;
+}
+.site-content .curve-explorer :is(button,select):hover {background:#eff5fa}
+.curve-switch {gap:0}
+.site-content .curve-explorer .curve-switch button:first-child {border-radius:5px 0 0 5px}
+.site-content .curve-explorer .curve-switch button:last-child {border-radius:0 5px 5px 0; margin-left:-1px}
+.site-content .curve-explorer .curve-switch button[aria-pressed=true] {
+  background:#183d60; color:white; border-color:#183d60
+}
+.curve-movies {display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:18px 0 12px}
+.curve-movies > div {position:relative; min-width:0; --film:#205fc7}
+.curve-movies > div:last-child {--film:#c74917}
+.site-content .curve-explorer .curve-movies select {
+  width:100%; font-size:16px; font-weight:660; padding:8px 30px 8px 34px; text-overflow:ellipsis;
+}
+.site-content .curve-explorer button.curve-film {
+  position:absolute; top:1px; bottom:1px; left:1px; width:32px; border:none; background:transparent;
+  display:grid; place-items:center; padding:0; opacity:1;
+}
+.curve-film::before {content:''; width:11px; height:11px; border-radius:50%; background:var(--film); border:2px solid var(--film)}
+.curve-film[aria-pressed=false]::before {background:transparent}
+.site-content .curve-explorer .curve-film:disabled {cursor:default}
+.curve-film:enabled:hover::before {box-shadow:0 0 0 4px #dbe6ef}
+.curve-tools label {margin:0 0 0 auto; font-size:13px; color:var(--muted)}
+.curve-legend {gap:6px 22px; margin:12px 0 9px}
+.curve-legend strong {margin-left:auto; font-size:13px}
+.site-content .curve-explorer .curve-legend button {
+  display:flex; align-items:center; gap:8px; padding:5px 0; font-size:13.5px;
+  background:transparent; border:0;
+}
+.site-content .curve-explorer .curve-legend button[aria-pressed=false] {font-weight:450; color:#566e83}
+.curve-legend button:hover {text-decoration:underline; text-underline-offset:3px}
+.curve-legend i {width:24px; border-top:3px solid #334f69}
+.curve-legend [value=exponential] i {border-top-style:dashed}
+.curve-legend [value=power] i {border-top-style:dotted}
+.curve-legend [value=interval] i {border:0; height:11px; background:#b3c6d9}
+.curve-legend [value=observed] i {border:0; height:5px; background:radial-gradient(circle,#39566d 2px,transparent 2.5px) left center / 8px 5px}
+.curve-legend [aria-pressed=false] i {width:13px; height:13px; border:1px solid #afc3d3; border-radius:3px; background:none}
+.curve-plots {display:grid; grid-template-columns:minmax(0,1fr) 209px; gap:23px}
+.curve-plots.curve-separate {grid-template-columns:repeat(3,minmax(0,1fr))}
+.curve-panel > strong {display:block; margin-bottom:5px; font-size:16px; letter-spacing:-.01em}
+.curve-panel svg {display:block; width:100%; height:auto; overflow:visible}
+.curve-numbers {display:flex; justify-content:space-around; font-size:21px; margin:4px 0}
+.curve-read {
+  display:flex; flex-direction:column; justify-content:center; border-left:1px solid var(--grid);
+  gap:14px; padding-left:18px; font-size:14px; overflow-wrap:anywhere;
+}
+.curve-read > strong {font-size:18px}
+.curve-read :is(strong,small,.curve-value) {display:block}
+.curve-read small {color:var(--muted); font-size:12px; margin-top:2px}
+.curve-read .curve-value {font-size:25px; font-weight:700; letter-spacing:-.025em}
+.curve-read div div {display:flex; justify-content:space-between; gap:4px; font-size:13px; color:var(--muted); margin-top:4px}
+.curve-time {padding:8px 13px; background:#edf4fa; margin:10px 0 12px; gap:15px; font-size:13px; font-weight:620}
+.curve-time input[type=range] {margin:0; flex:1; width:0; min-width:25px; accent-color:#254d70; cursor:pointer}
+.curve-explorer .curve-time input[type=range]:hover:not(:focus-visible) {outline:none}
+.curve-time output {min-width:65px; text-align:right}
+.curve-explorer details.curve-stats {background:none; border:0; padding:0; margin:0}
+.curve-explorer .curve-stats summary {font-size:13px; font-weight:600; cursor:pointer; color:var(--muted)}
+.curve-explorer .curve-stats table {display:table; width:100%; margin:4px 0 0; border-collapse:collapse; font-size:14px}
+.curve-explorer .curve-stats :is(tr,th,td) {border:none}
+:root .site-content .curve-explorer table :is(tr,td,th) {
+  color:var(--ink); background:white; border-color:var(--grid);
+}
+:root .site-content .curve-explorer .chart-data :is(summary,caption) {color:var(--muted); font-size:13px}
+.curve-explorer .curve-stats :is(th,td) {text-align:right; padding:7px 6px; font-weight:630; vertical-align:middle}
+.curve-explorer .curve-stats th {font-size:13px}
+.curve-explorer .curve-stats :is(th,td):first-child {text-align:left; padding-left:0; max-width:230px}
+.curve-explorer .curve-stats :is(th,td):last-child {padding-right:0}
+.curve-explorer .curve-stats tbody tr {border-top:1px solid var(--grid)}
+.curve-stats small {display:block; color:var(--muted); font-size:12px; font-weight:400; margin-top:2px}
+.curve-source {color:var(--muted); border-top:1px solid #cfdeea; padding-top:10px; font-size:12px; margin-top:13px; gap:5px}
+.curve-source strong {margin-left:auto}
+@container (width < 650px) {
+  .curve-movies {grid-template-columns:1fr; gap:8px; margin:12px 0 9px}
+  .curve-tools {gap:7px}
+  .curve-tools label {margin-left:0}
+  .curve-plots, .curve-plots.curve-separate {grid-template-columns:minmax(0,1fr); gap:12px}
+  .curve-read {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr)); border:0; padding:0; gap:10px}
+  .curve-explorer .curve-read > strong {display:none}
+  .curve-read .curve-value {font-size:21px}
+  .curve-read div div {flex-wrap:wrap; font-size:12px}
+  .curve-panel {position:relative}
+  .curve-panel > strong {font-size:14px}
+  .curve-numbers {position:absolute; top:0; right:0; font-size:14px; gap:10px; margin:0}
+  .curve-legend {gap:3px 14px; margin:7px 0}
+  .curve-legend > strong {display:none}
+  .curve-time {gap:7px; padding:9px 6px; font-size:12px}
+  .curve-explorer .curve-stats table {table-layout:fixed}
+  .curve-explorer .curve-stats :is(th,td) {padding:6px 2px; font-size:12px; overflow-wrap:anywhere}
+  .curve-stats small {font-size:11px}
+}
+@container (width < 370px) {
+  .site-content .curve-explorer .curve-switch button {font-size:12px; padding:7px 6px}
+  .curve-time {display:grid; grid-template-columns:1fr auto}
+  .curve-time input[type=range] {grid-row:2; grid-column:1/-1; width:100%}
+  .curve-numbers {position:static; font-size:16px}
+}

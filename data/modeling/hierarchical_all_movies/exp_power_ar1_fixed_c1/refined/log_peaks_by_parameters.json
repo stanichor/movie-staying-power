@@ -1,0 +1,42 @@
+{
+  "movies": 206,
+  "posterior_sha256": "196eb05e7a56c2a19be02ef10f70e6ef0f69ef70dc80c6b6d6cab3bd7f484141",
+  "summary_sha256": "c04db796d87a2a2835f2f19754a2963691e5c04a7315eaa5b68be4020149b034",
+  "cohort_sha256": "951805c97947e83739745b4ef112bca32b9e474afe2afe2a02199e6ddef9e55f",
+  "plots": {
+    "power_exponent": {
+      "image": "images/hierarchical_all_movies_fixed_c1/log_peak_by_k.png",
+      "image_sha256": "7059c06cf977667b61a14949a23d3147fc604a8338bfd8d70ca5527e09e85433",
+      "x": "Peak weekly interest (doublings above the lowest movie)",
+      "y": "Power-law exponent, k",
+      "pearson_correlation_of_plotted_points": 0.3468433724392948,
+      "posterior_correlation": {
+        "median": 0.30275986560254275,
+        "lower_90": 0.25042635053529105,
+        "upper_90": 0.3534836660559381,
+        "joint_draws": 14000
+      }
+    },
+    "rate": {
+      "image": "images/hierarchical_all_movies_fixed_c1/log_peak_by_lambda.png",
+      "image_sha256": "f1bf0ef266bc59651899c1c0ddc48c25b3c619df85383f9a639523960b29f892",
+      "x": "Peak weekly interest (doublings above the lowest movie)",
+      "y": "Exponential rate, \u03bb (week\u207b\u00b9)",
+      "pearson_correlation_of_plotted_points": 0.060351493357974656,
+      "posterior_correlation": {
+        "median": 0.035178368177050126,
+        "lower_90": -0.05256733397637173,
+        "upper_90": 0.11832895625109552,
+        "joint_draws": 14000
+      }
+    }
+  },
+  "peak_transform": {
+    "formula": "log(peak/reference)/log(base)",
+    "base": 2.0,
+    "reference": 3.620447428284399,
+    "lowest_movie": "Despicable Me 3 (2017)",
+    "minimum_is_zero": true
+  },
+  "interpretation": "Peak heights are frozen original weekly peaks on the common linked scale, Frozen peak = 100, not own-peak normalized values. Correlations are for this finite cohort using the stated peak transformation and original-scale model parameters. Credible intervals propagate joint parameter uncertainty while holding measured peaks fixed; Google sampling, rounding and linking uncertainty in peaks is not propagated."
+}

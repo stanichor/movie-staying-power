@@ -1,0 +1,77 @@
+{
+  "movies": 206,
+  "posterior_sha256": "196eb05e7a56c2a19be02ef10f70e6ef0f69ef70dc80c6b6d6cab3bd7f484141",
+  "release_dates_sha256": "0db547b626e28c1c6ed54a04c7c03fa57a5de4da07082e60d14cfc32d67f8228",
+  "plots": {
+    "rate": {
+      "image": "images/hierarchical_all_movies_fixed_c1/lambda_by_year.png",
+      "image_sha256": "ec646e18676d1a35013eaf7d212c2fb401829b515fb9ae12060f1ba564bb865a",
+      "regression": {
+        "method": "OLS with HC3 heteroskedasticity-robust standard errors",
+        "observations": 206,
+        "center_year": 2014.0339805825242,
+        "intercept_at_center_year": 0.42902548589366013,
+        "slope_per_year": -0.012828244769172555,
+        "slope_standard_error": 0.0020690245854604714,
+        "lower_90": -0.016247012700559928,
+        "upper_90": -0.009409476837785183,
+        "interval": "Two-sided 90% confidence interval using a Student-t reference",
+        "residual_degrees_of_freedom": 204,
+        "critical_value": 1.652357325965031
+      },
+      "slope_units": "week\u207b\u00b9/year",
+      "decay_model_posterior_slope_direction": {
+        "probability_negative": 0.9999285714285714,
+        "negative_draws": 13999,
+        "joint_draws": 14000,
+        "estimand": "Finite-cohort least-squares slope across the 206 latent movie rates in each joint decay-model draw; separate from the HC3 regression inference."
+      }
+    },
+    "power_exponent": {
+      "image": "images/hierarchical_all_movies_fixed_c1/k_by_year.png",
+      "image_sha256": "ec0af70609086aa393e157ca08118045ca19024ef3afb0891e744c2ab367457e",
+      "regression": {
+        "method": "OLS with HC3 heteroskedasticity-robust standard errors",
+        "observations": 206,
+        "center_year": 2014.0339805825242,
+        "intercept_at_center_year": 0.7070862012032388,
+        "slope_per_year": 0.008883240808050493,
+        "slope_standard_error": 0.0014707792250171403,
+        "lower_90": 0.006452987980716251,
+        "upper_90": 0.011313493635384735,
+        "interval": "Two-sided 90% confidence interval using a Student-t reference",
+        "residual_degrees_of_freedom": 204,
+        "critical_value": 1.652357325965031
+      },
+      "slope_units": "/year"
+    },
+    "log_peak": {
+      "image": "images/hierarchical_all_movies_fixed_c1/log_peak_by_year.png",
+      "image_sha256": "40b90d007485bbaf9c842bb8e3fb95449646b51ff7818f7ecfe85d75b2f6f0ba",
+      "regression": {
+        "method": "OLS with HC3 heteroskedasticity-robust standard errors",
+        "observations": 206,
+        "center_year": 2014.0339805825242,
+        "intercept_at_center_year": 4.010035718883361,
+        "slope_per_year": 0.05824868239272948,
+        "slope_standard_error": 0.01166019673342939,
+        "lower_90": 0.0389818708980539,
+        "upper_90": 0.07751549388740506,
+        "interval": "Two-sided 90% confidence interval using a Student-t reference",
+        "residual_degrees_of_freedom": 204,
+        "critical_value": 1.652357325965031
+      },
+      "slope_units": "doublings/year"
+    }
+  },
+  "peak_transform": "log2(peak/minimum_peak)",
+  "year_definition": "Calendar year of the catalogued US wide theatrical release, not necessarily the movie-label year.",
+  "catalogue_year_differences": [
+    {
+      "movie": "American Sniper (2014)",
+      "us_release_year": 2015
+    }
+  ],
+  "hc3_covariance_checked_against_independent_deletion_refits": true,
+  "interpretation": "Points are per-movie posterior medians for k/lambda and fixed observed log2 peaks, with deterministic horizontal jitter. OLS regressions use unjittered years and give equal weight to each movie. HC3 heteroskedasticity-robust standard errors and a t reference with n-2 degrees of freedom give 90% confidence intervals for slopes and pointwise mean regression bands, not prediction intervals. HC3 does not downweight outliers or account for year clustering. The HC3 intervals condition on the plotted estimates; first-stage parameter, linking and peak uncertainty are not propagated. Separately, the lambda plot labels the posterior probability of a negative finite-cohort slope calculated over joint decay-model draws, propagating first-stage rate uncertainty. It is not the posterior of a separate robust year regression. Selected movie cohorts are not representative of all films."
+}

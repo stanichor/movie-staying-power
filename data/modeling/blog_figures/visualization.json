@@ -1,0 +1,596 @@
+{
+  "fit_performed": false,
+  "sources": {
+    "data/modeling/hierarchical_all_movies/exp_power_ar1_fixed_c1/refined/variables_by_year.csv": "8ddd67c70be93b045a533a130824f3b7a5e99050671d443a788d9f0206d2b398",
+    "data/modeling/hierarchical_all_movies/exp_power_ar1_fixed_c1/refined/variables_by_year.json": "9597fb71bbd0dc8a8063b99d53c7fbdb16f77ce575925966a0994918ad73305e",
+    "data/modeling/hierarchical_all_movies/exp_power_ar1_fixed_c1/refined/log_peaks_by_parameters.json": "5483af7f26e1ce6da64aeb329ca3af2f2a5fc26d11e7a1d13a56856fe0fdb74c",
+    "data/modeling/hierarchical_all_movies/exp_power_ar1_fixed_c1/refined/peak_histograms.json": "a5bfec7912f1e187141b231d6364fc788693c62d7d3eed34857b968b81678efe",
+    "data/modeling/k_bma/results.json": "feb2482835250ad16e383ad182c02458cd048f19c84eb07c04f78d803a701e3f",
+    "data/modeling/k_bma_budget/results.json": "501e721af2da9e940c3cf3439f3a379415dafda5ff7af86e784d157f60a736a5",
+    "data/modeling/lambda_bma_budget/results.json": "bcee9663536ab9463c98a3b75a58417b647d87ee0b57da878fa72a01f901dc66"
+  },
+  "figures": {
+    "lambda_by_year.png": {
+      "image": "images/blog/lambda_by_year.png",
+      "sha256": "82c4074fc907fc0997db5d81bd92dbc71163e30470a776efcc3db27a68095808",
+      "pixels": [
+        2400,
+        1635
+      ],
+      "statistics": {
+        "regression": {
+          "method": "OLS with HC3 heteroskedasticity-robust standard errors",
+          "observations": 206,
+          "center_year": 2014.0339805825242,
+          "intercept_at_center_year": 0.42902548589366013,
+          "slope_per_year": -0.012828244769172555,
+          "slope_standard_error": 0.0020690245854604714,
+          "lower_90": -0.016247012700559928,
+          "upper_90": -0.009409476837785183,
+          "interval": "Two-sided 90% confidence interval using a Student-t reference",
+          "residual_degrees_of_freedom": 204,
+          "critical_value": 1.652357325965031
+        },
+        "fitted_2004": 0.5577438448154056,
+        "fitted_2024": 0.30117894943195456,
+        "points": 206,
+        "horizontal_jitter_only": false,
+        "decay_model_posterior_slope_direction": {
+          "probability_negative": 0.9999285714285714,
+          "negative_draws": 13999,
+          "joint_draws": 14000,
+          "estimand": "Finite-cohort least-squares slope across the 206 latent movie rates in each joint decay-model draw; separate from the HC3 regression inference."
+        },
+        "half_life_weeks": {
+          "2004": 1.2427697535404512,
+          "2024": 2.3014463058167625
+        }
+      }
+    },
+    "k_by_year.png": {
+      "image": "images/blog/k_by_year.png",
+      "sha256": "c16e271379ef6ccddacf2b73b0a87917b7ac9a56d21b2fa3f36ae45fbcc2a8fc",
+      "pixels": [
+        2400,
+        1635
+      ],
+      "statistics": {
+        "regression": {
+          "method": "OLS with HC3 heteroskedasticity-robust standard errors",
+          "observations": 206,
+          "center_year": 2014.0339805825242,
+          "intercept_at_center_year": 0.7070862012032388,
+          "slope_per_year": 0.008883240808050493,
+          "slope_standard_error": 0.0014707792250171403,
+          "lower_90": 0.006452987980716251,
+          "upper_90": 0.011313493635384735,
+          "interval": "Two-sided 90% confidence interval using a Student-t reference",
+          "residual_degrees_of_freedom": 204,
+          "critical_value": 1.652357325965031
+        },
+        "fitted_2004": 0.6179519354253733,
+        "fitted_2024": 0.7956167515863831,
+        "points": 206,
+        "horizontal_jitter_only": false,
+        "decay_model_posterior_slope_direction": {
+          "probability_positive": 1.0,
+          "positive_draws": 14000,
+          "joint_draws": 14000,
+          "slope_lower_90": 0.006922144130646209,
+          "slope_median": 0.008616543063603885,
+          "slope_upper_90": 0.010336735672682423,
+          "estimand": "Finite-cohort least-squares slope across the 206 latent movie power-law exponents in each joint decay-model draw; separate from the HC3 regression inference."
+        },
+        "weeks_to_25_percent": {
+          "2004": 8.425033010548109,
+          "2024": 4.71111769100522
+        }
+      }
+    },
+    "peak_rank_linear.png": {
+      "image": "images/blog/peak_rank_linear.png",
+      "sha256": "3cd5d171eae2ec03c0e4fab81bd1bda6d9aff68656fbf54c1159d23ce3ded62c",
+      "pixels": [
+        2400,
+        1659
+      ],
+      "statistics": {
+        "scale": "linear",
+        "movies": 206,
+        "baseline": "Despicable Me 3 (2017)",
+        "maximum_to_minimum_ratio": 106.44859343862622
+      }
+    },
+    "peak_rank_log.png": {
+      "image": "images/blog/peak_rank_log.png",
+      "sha256": "188f273715ddc758c9056ccba87ab64f2e0fb7a83324b667f59753c55da7707b",
+      "pixels": [
+        2400,
+        1659
+      ],
+      "statistics": {
+        "scale": "log",
+        "movies": 206,
+        "baseline": "Despicable Me 3 (2017)",
+        "maximum_to_minimum_ratio": 106.44859343862622
+      }
+    },
+    "peak_decay.png": {
+      "image": "images/blog/peak_decay.png",
+      "sha256": "6ca2ddf425ba7a676caa795c7bee374472886eadbdc0f2604ff6959f736f2959",
+      "pixels": [
+        2400,
+        1587
+      ],
+      "statistics": {
+        "points_per_panel": 206,
+        "models": {
+          "power_exponent": {
+            "center": 4.010035718883365,
+            "intercept": 0.7070862012032392,
+            "slope": 0.04864209943477599,
+            "covariance": [
+              [
+                0.00010455183075920777,
+                1.5431624408813176e-05
+              ],
+              [
+                1.5431624408813176e-05,
+                9.363430367436974e-05
+              ]
+            ],
+            "critical": 1.652357325965031,
+            "posterior_correlation": {
+              "median": 0.30275986560254275,
+              "lower_90": 0.25042635053529105,
+              "upper_90": 0.3534836660559381,
+              "joint_draws": 14000
+            }
+          },
+          "rate": {
+            "center": 4.010035718883365,
+            "intercept": 0.4290254858936597,
+            "slope": 0.013020370521323557,
+            "covariance": [
+              [
+                0.00027965369283548775,
+                4.303927650903885e-06
+              ],
+              [
+                4.303927650903885e-06,
+                0.00020151159669928298
+              ]
+            ],
+            "critical": 1.652357325965031,
+            "posterior_correlation": {
+              "median": 0.035178368177050126,
+              "lower_90": -0.05256733397637173,
+              "upper_90": 0.11832895625109552,
+              "joint_draws": 14000
+            }
+          }
+        }
+      }
+    },
+    "k_bma_overview.png": {
+      "image": "images/blog/k_bma_overview.png",
+      "sha256": "763b0468833ea0f1efbf1f094384e1d3aab36224a5d31d61fd7caed552cf5754",
+      "pixels": [
+        2400,
+        2052
+      ],
+      "statistics": {
+        "units": "standardized",
+        "effects": {
+          "year": [
+            0.9848597415314096,
+            [
+              0.022602301661225798,
+              0.03929956003322731,
+              0.05616541393659278
+            ]
+          ],
+          "log2_peak": [
+            0.979181191844078,
+            [
+              0.023643752425457718,
+              0.04207726857858838,
+              0.06057599051649742
+            ]
+          ],
+          "lambda": [
+            0.046513120529639705,
+            [
+              -0.018272695597722134,
+              0.001898742655426729,
+              0.021566287157774713
+            ]
+          ]
+        },
+        "models": [
+          {
+            "p": 0.920696781726608,
+            "terms": [
+              "year",
+              "log2_peak"
+            ]
+          },
+          {
+            "p": 0.04334485750117436,
+            "terms": [
+              "year",
+              "log2_peak",
+              "lambda"
+            ]
+          },
+          {
+            "p": 0.019245824595429332,
+            "terms": [
+              "year"
+            ]
+          },
+          {
+            "p": 0.013543605642188346,
+            "terms": [
+              "log2_peak"
+            ]
+          },
+          {
+            "p": 0.0015959469741073256,
+            "terms": [
+              "log2_peak",
+              "lambda"
+            ]
+          },
+          {
+            "p": 0.0015722777081979564,
+            "terms": [
+              "year",
+              "lambda"
+            ]
+          },
+          {
+            "p": 6.675061413434261e-07,
+            "terms": []
+          },
+          {
+            "p": 3.834616006395456e-08,
+            "terms": [
+              "lambda"
+            ]
+          }
+        ],
+        "reference": {
+          "median_rates": {
+            "k": 0.7151042647694572,
+            "rate": 0.4124804721413139
+          },
+          "weeks": {
+            "k": 5.948949782012203,
+            "rate": 1.6804363536571891
+          }
+        }
+      }
+    },
+    "k_and_lambda_bma.png": {
+      "image": "images/blog/k_and_lambda_bma.png",
+      "sha256": "ba9715ee75ccf5f69e33990cb341f1bddb96227a175f0b3c669e970377c1aeda",
+      "pixels": [
+        2400,
+        1605
+      ],
+      "statistics": {
+        "units": "standardized",
+        "effects": {
+          "k": {
+            "log2_peak": [
+              0.9966403820825818,
+              [
+                0.03258575917676958,
+                0.05364024978401708,
+                0.07458232323677216
+              ]
+            ],
+            "adjusted_imdb_rating": [
+              0.9065936576444971,
+              [
+                -0.052412789080748215,
+                -0.035247294608557835,
+                -0.01789642710382469
+              ]
+            ],
+            "year": [
+              0.8769672446636245,
+              [
+                0.015971667626804128,
+                0.03278824869353351,
+                0.049993457636336884
+              ]
+            ],
+            "log10_budget": [
+              0.09198434454831317,
+              [
+                -0.0030438250753318293,
+                0.013788435528724573,
+                0.03081103618677115
+              ]
+            ],
+            "lambda": [
+              0.04915955825926961,
+              [
+                -0.018095847056210826,
+                0.002755586119691649,
+                0.022783141464268547
+              ]
+            ]
+          },
+          "lambda": {
+            "year": [
+              0.9999999479918618,
+              [
+                -0.12488861243077845,
+                -0.09858560310756173,
+                -0.07228117348974235
+              ]
+            ],
+            "log10_budget": [
+              0.8279033565234173,
+              [
+                0.020032798509205953,
+                0.04547593847831503,
+                0.07137244391722243
+              ]
+            ],
+            "log2_peak": [
+              0.7108793550323725,
+              [
+                0.017547379181146933,
+                0.04588738226325618,
+                0.07478657874610715
+              ]
+            ],
+            "adjusted_imdb_rating": [
+              0.07575862585114952,
+              [
+                -0.015355993693961211,
+                0.011152829202565766,
+                0.03763429432921408
+              ]
+            ]
+          }
+        },
+        "order": [
+          "year",
+          "log2_peak",
+          "adjusted_imdb_rating",
+          "log10_budget",
+          "lambda"
+        ],
+        "reference": {
+          "median_rates": {
+            "k": 0.7151042647694572,
+            "rate": 0.4124804721413139
+          },
+          "weeks": {
+            "k": 5.948949782012203,
+            "rate": 1.6804363536571891
+          }
+        }
+      }
+    },
+    "k_bma_overview_intuitive.png": {
+      "image": "images/blog/k_bma_overview_intuitive.png",
+      "sha256": "ab9b7e3a7ab78ea24025ec783e0069942add1b3d6114d9789e4ead04f304039b",
+      "pixels": [
+        2400,
+        2052
+      ],
+      "statistics": {
+        "units": "intuitive",
+        "effects": {
+          "year": [
+            0.9848597415314096,
+            [
+              0.8702979758228679,
+              0.9060112421182279,
+              0.9439779547968743
+            ]
+          ],
+          "log2_peak": [
+            0.979181191844078,
+            [
+              0.8496465737360325,
+              0.8911329902457451,
+              0.9361449055795682
+            ]
+          ],
+          "lambda": [
+            0.046513120529639705,
+            [
+              0.9521241755389307,
+              1.005215288161537,
+              1.0621421517896332
+            ]
+          ]
+        },
+        "models": [
+          {
+            "p": 0.920696781726608,
+            "terms": [
+              "year",
+              "log2_peak"
+            ]
+          },
+          {
+            "p": 0.04334485750117436,
+            "terms": [
+              "year",
+              "log2_peak",
+              "lambda"
+            ]
+          },
+          {
+            "p": 0.019245824595429332,
+            "terms": [
+              "year"
+            ]
+          },
+          {
+            "p": 0.013543605642188346,
+            "terms": [
+              "log2_peak"
+            ]
+          },
+          {
+            "p": 0.0015959469741073256,
+            "terms": [
+              "log2_peak",
+              "lambda"
+            ]
+          },
+          {
+            "p": 0.0015722777081979564,
+            "terms": [
+              "year",
+              "lambda"
+            ]
+          },
+          {
+            "p": 6.675061413434261e-07,
+            "terms": []
+          },
+          {
+            "p": 3.834616006395456e-08,
+            "terms": [
+              "lambda"
+            ]
+          }
+        ],
+        "reference": {
+          "median_rates": {
+            "k": 0.7151042647694572,
+            "rate": 0.4124804721413139
+          },
+          "weeks": {
+            "k": 5.948949782012203,
+            "rate": 1.6804363536571891
+          }
+        }
+      }
+    },
+    "k_and_lambda_bma_intuitive.png": {
+      "image": "images/blog/k_and_lambda_bma_intuitive.png",
+      "sha256": "5122ee73980e1777cba03f4927e871457cd85ce7356299ec7927eb0cffa9e318",
+      "pixels": [
+        2400,
+        1605
+      ],
+      "statistics": {
+        "units": "intuitive",
+        "effects": {
+          "k": {
+            "log2_peak": [
+              0.9966403820825818,
+              [
+                0.8204409132345132,
+                0.8647955394708641,
+                0.9138243229961892
+              ]
+            ],
+            "adjusted_imdb_rating": [
+              0.9065936576444971,
+              [
+                1.0762055706598483,
+                1.1602169512562333,
+                1.2550696952456966
+              ]
+            ],
+            "year": [
+              0.8769672446636245,
+              [
+                0.8830757536441476,
+                0.9204935942486583,
+                0.9598346563480666
+              ]
+            ],
+            "log10_budget": [
+              0.09198434454831317,
+              [
+                0.8952290374440339,
+                0.9505989400989672,
+                1.0115107374809735
+              ]
+            ],
+            "lambda": [
+              0.04915955825926961,
+              [
+                0.9525682896562305,
+                1.007584294423707,
+                1.0658474605721049
+              ]
+            ]
+          },
+          "lambda": {
+            "year": [
+              0.9999999479918618,
+              [
+                1.1685192724484232,
+                1.2448632748766597,
+                1.3318752749560747
+              ]
+            ],
+            "log10_budget": [
+              0.8279033565234173,
+              [
+                0.8301552903916783,
+                0.8846740420692217,
+                0.9456932245858684
+              ]
+            ],
+            "log2_peak": [
+              0.7108793550323725,
+              [
+                0.8592763472712844,
+                0.908689758289989,
+                0.9629961109539353
+              ]
+            ],
+            "adjusted_imdb_rating": [
+              0.07575862585114952,
+              [
+                0.8967802062221123,
+                0.9670153694492097,
+                1.0492790257113027
+              ]
+            ]
+          }
+        },
+        "order": [
+          "year",
+          "log2_peak",
+          "adjusted_imdb_rating",
+          "log10_budget",
+          "lambda"
+        ],
+        "reference": {
+          "median_rates": {
+            "k": 0.7151042647694572,
+            "rate": 0.4124804721413139
+          },
+          "weeks": {
+            "k": 5.948949782012203,
+            "rate": 1.6804363536571891
+          }
+        }
+      }
+    }
+  },
+  "script_sha256": "fc55892be2fd0f9df2431734dce4873d6dca21b5594d7692d4ad4b5cd99b902f",
+  "design_references": [
+    "https://x.com/panickssery/status/2116423282455138545",
+    "https://economicsfromthetopdown.com/2020/07/23/10-tips-for-making-beautiful-charts/"
+  ],
+  "design": "Finding-led titles; restrained color; transparent points; direct annotations; 90% uncertainty intervals; source and author inside images; categorical rankings; paired BMA panels aligned by predictor; compact detail blocks with 12-point leading; visible axis ticks and vertical/horizontal scatterplot gridlines; redundant labels removed and longer statistical explanations moved to the post methods note; BMA plots show conditional means and 90% intervals by descending maximum inclusion probability; estimates with inclusion probability below 50% are faded.",
+  "preserved": "Same cohort, peak transform, histogram bins, HC3 regressions, posterior correlations, BMA probabilities and coefficient intervals as saved analyses.",
+  "checks": "206 unique movie rows; reproduced saved regressions and correlations; histogram counts match; BMA weights and inclusion probabilities reconcile; no visible annotation outside native canvas."
+}
